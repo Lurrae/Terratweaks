@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
@@ -247,6 +248,17 @@ namespace Terratweaks
 					}
 				}
 
+				// Similarly, Ancients Awakened Classic has two flight-restricting debuffs inflicted by the boss Yamata
+				if (ModLoader.TryGetMod("AAModClassic", out Mod aaClassic) && Terratweaks.Ancientweaks_Classic.YamataDisablesSI)
+				{
+					if (aaClassic.TryFind("YamataBody_AbyssalGravity", out ModBuff abyssGravity) &&
+						aaClassic.TryFind("YamataABody_TrueAbyssalGravity", out ModBuff trueAbyssGravity))
+					{
+						if (Player.HasBuff(abyssGravity.Type) || Player.HasBuff(trueAbyssGravity.Type))
+							noInfiniteFlight = true;
+					}
+				}
+
 				// If we can provide infinite flight, do so
 				if (!noInfiniteFlight)
 				{
@@ -257,9 +269,18 @@ namespace Terratweaks
 					Player.runAcceleration *= 1.75f;
 				}
 				// Otherwise, just increase flight time in the same way as base Soaring Insignia
-				else
+				// This needs to be handled differently with Calamity vs. with AA Classic, since AA Classic doesn't inherently nerf SI while Calamity does
+				else if (ModLoader.HasMod("CalamityMod"))
 				{
 					Player.empressBrooch = true;
+				}
+				else
+				{
+					// If not playing with Calamity, just apply the same effects that would be given normally
+					// This is +25% wing time, +10% jump speed, and +10% run acceleration
+					Player.wingTimeMax = (int)Math.Round(Player.wingTimeMax * 1.25f);
+					Player.jumpSpeedBoost += 0.5f;
+					Player.runAcceleration *= 1.1f;
 				}
 			}
 

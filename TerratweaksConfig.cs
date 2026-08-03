@@ -81,6 +81,8 @@ namespace Terratweaks
 
 		public SpookyTweaks spookitweaks = new();
 
+		public AAClassicTweaks ancientweaks_classic = new();
+
 		// Block & biome tweaks
 		[Header("BlockBiomeTweaks")]
 
@@ -1179,6 +1181,37 @@ namespace Terratweaks
 		[Range(1,10)]
 		[DefaultValue(7)]
 		public int BetterWateringGourd { get; set; }
+
+		// Misc. Tweaks
+		//[Header("MiscTweaks")]
+
+		// Town NPC Tweaks
+		//[Header("TownNpcTweaks")]
+	}
+
+	[SeparatePage]
+	public class AAClassicTweaks
+	{
+		// Accessory Tweaks
+		//[Header("AccTweaks")]
+
+		// Block and Biome Tweaks
+		//[Header("BlockBiomeTweaks")]
+
+		// Boss and Event Tweaks
+		[Header("BossTweaks")]
+
+		[DefaultValue(false)]
+		public bool YamataDisablesSI { get; set; }
+
+		// Enemy Tweaks
+		//[Header("EnemyTweaks")]
+
+		// Gameplay Tweaks
+		//[Header("GameplayTweaks")]
+
+		// General Item Tweaks
+		//[Header("ItemTweaks")]
 
 		// Misc. Tweaks
 		//[Header("MiscTweaks")]

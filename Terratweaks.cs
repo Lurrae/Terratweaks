@@ -186,6 +186,7 @@ namespace Terratweaks
 		public static EmodeTweaks Eternitweaks => Config.eternitweaks;
 		public static ThorTweaks Thoritweaks => Config.thoritweaks;
 		public static SpookyTweaks Spookitweaks => Config.spookitweaks;
+		public static AAClassicTweaks Ancientweaks_Classic => Config.ancientweaks_classic;
 
 		public override void Load()
 		{
@@ -406,6 +407,7 @@ namespace Terratweaks
 								.Replace("mechbosscart", "mechcart")
 								.Replace("voidlens", "voidbag")
 								.Replace("chilled", "chill")
+								.Replace("soaringinsignia", "si")
 								// Category name aliases
 								.Replace("expertaccessorybuffs", "expertaccbuffs")
 								.Replace("armortweaks", "armorreworks")
@@ -470,7 +472,7 @@ namespace Terratweaks
 								"pillarenemiesdropfragments" => Config.PillarEnemiesDropFragments,
 								"posteyesandstorms" => Config.PostEyeSandstorms,
 								"reaversharktweaks" or "reavertweaks" => Config.ReaverSharkTweaks,
-								"sirework" or "soaringinsigniarework" => Config.SIRework,
+								"sirework" => Config.SIRework,
 								"smartmimics" => Config.SmartMimics,
 								"smartnymphs" => Config.SmartNymphs,
 								"soilsolutionspreml" => Config.SoilSolutionsPreML,
@@ -632,6 +634,8 @@ namespace Terratweaks
 								"eternitweaks_eternalenergyaccessibility" or "eternitweaks_eternalenergyoutsideemode" or "eternalenergyaccessibility" or "eternalenergyoutsideemode" => Eternitweaks.EternalEnergyAccessibility,
 
 								"spookitweaks_betterwateringgourd" or "betterwateringgourd" => Spookitweaks.BetterWateringGourd,
+
+								"ancientweaks_yamatadisablessi" or "yamatadisablessi" => Spookitweaks.BetterWateringGourd,
 
 								_ => throw new Exception($"Could not find Terratweaks config option with name \"{args[1]}\" or alias \"{settingToQuery}\"."),
 								#endregion

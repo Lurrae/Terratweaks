@@ -6,6 +6,9 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AAModClassic">
+      <HintPath>..\..\ModReader\AAModClassic\AAModClassic.dll</HintPath>
+    </Reference>
     <Reference Include="AlchemistNPCLite">
       <HintPath>..\..\ModReader\AlchemistNPCLite\AlchemistNPCLite.dll</HintPath>
     </Reference>
