@@ -1,15 +1,9 @@
 using CalamityMod;
-using CalamityMod.Items.Accessories;
 using CalamityMod.NPCs;
-using CalamityMod.NPCs.Providence;
 using CalamityMod.NPCs.SunkenSea;
-using Microsoft.Xna.Framework;
-using System.Linq;
 using System.Reflection;
 using Terraria;
 using Terraria.GameContent.Bestiary;
-using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Terratweaks.Calamitweaks
@@ -43,7 +37,7 @@ namespace Terratweaks.Calamitweaks
 			}
 		}
 
-		public override void OnKill(NPC npc)
+		/*public override void OnKill(NPC npc)
 		{
 			if (npc.type == ModContent.NPCType<Providence>() && Terratweaks.Calamitweaks.EnragedProvDropsSoulCrystal != ProfanedSoulCrystalSetting.Off && Main.netMode == NetmodeID.SinglePlayer)
 			{
@@ -79,6 +73,6 @@ namespace Terratweaks.Calamitweaks
 					return prov.hasBeenGivenFullPower;
 				}, () => Main.expertMode, conditionText)).Add(ModContent.ItemType<ProfanedSoulCrystal>());
 			}
-		}
+		}*/
 	}
 }

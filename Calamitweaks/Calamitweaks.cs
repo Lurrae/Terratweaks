@@ -1,21 +1,16 @@
-using CalamityMod;
 using CalamityMod.Items.Accessories;
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Weapons.Melee;
 using CalamityMod.NPCs;
-using CalamityMod.NPCs.Providence;
 using Microsoft.Xna.Framework;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using Terraria;
-using Terraria.GameContent.ItemDropRules;
 using Terraria.Graphics;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Terratweaks.Calamitweaks
@@ -159,6 +154,23 @@ namespace Terratweaks.Calamitweaks
 			orig(self, npc, mod);
 		}
 
+		private void MoveItemsToEnd(Recipe recipe, params int[] items)
+		{
+			foreach (int item in items)
+			{
+				if (recipe.TryGetIngredient(item, out Item ingredient))
+				{
+					// Get the number of items used in the recipe normally
+					// This ensures that any time Calamity updates, I don't need to manually update the quantities of any rebalanced recipes
+					int num = ingredient.stack;
+
+					recipe.RemoveIngredient(item);
+
+					recipe.AddIngredient(item, num);
+				}
+			}
+		}
+
 		public override void PostAddRecipes()
 		{
 			// If none of these configs are active, we don't need to change any recipes
@@ -170,28 +182,27 @@ namespace Terratweaks.Calamitweaks
 			{
 				if (Terratweaks.Calamitweaks.DeificAmuletBuff && recipe.HasResult(ModContent.ItemType<DeificAmulet>()))
 				{
-					// Remove these ingredients so the recipe displays in the correct order
-					recipe.RemoveIngredient(ModContent.ItemType<AstralBar>());
+					// Add Charm of Myths to the Deific Amulet recipe
+					recipe.AddIngredient(ItemID.CharmofMyths);
 
-					// Add Charm of Myths, then put the ingredients back (they had to be re-added so that they'll show up after all the accessories)
-					recipe.AddIngredient(ItemID.CharmofMyths)
-						.AddIngredient(ModContent.ItemType<AstralBar>(), 10);
+					// Then, move the Astral Bars to the bottom slot of the recipe
+					MoveItemsToEnd(recipe, ModContent.ItemType<AstralBar>());
 				}
 
 				if (Terratweaks.Calamitweaks.AsgardsValorBuff && recipe.HasResult(ModContent.ItemType<AsgardsValor>()))
 				{
-					// Remove these ingredients so the recipe displays in the correct order
-					recipe.RemoveIngredient(ModContent.ItemType<OrnateShield>());
-					recipe.RemoveIngredient(ModContent.ItemType<CoreofCalamity>());
-					recipe.RemoveIngredient(ItemID.HallowedBar);
+					// Ankh Shield is added first, since it was originally the first item in the recipe when it was originally part of it
+					recipe.AddIngredient(ItemID.AnkhShield);
 
-					// Add Shield of the Ocean and Deep Diver, then put the ingredients back
-					recipe.AddIngredient(ItemID.AnkhShield)
-						.AddIngredient(ModContent.ItemType<OrnateShield>())
-						.AddIngredient(ModContent.ItemType<ShieldoftheOcean>())
-						.AddIngredient(ModContent.ItemType<DeepDiver>())
-						.AddIngredient(ModContent.ItemType<CoreofCalamity>())
-						.AddIngredient(ItemID.HallowedBar, 5);
+					// Move Ornate Shield so it's after the Ankh Shield
+					MoveItemsToEnd(recipe, ModContent.ItemType<OrnateShield>());
+
+					// Then add Shield of the Ocean and Deep Diver, which will now be after Ornate Shield
+					recipe.AddIngredient(ModContent.ItemType<ShieldoftheOcean>())
+						.AddIngredient(ModContent.ItemType<DeepDiver>());
+
+					// Finally, shift the materials to the end of the recipe
+					MoveItemsToEnd(recipe, ModContent.ItemType<CoreofCalamity>(), ItemID.HallowedBar);
 				}
 
 				if (Terratweaks.Calamitweaks.EarlyGrandGelatin && recipe.HasResult(ModContent.ItemType<GrandGelatin>()))
