@@ -266,12 +266,12 @@ namespace Terratweaks.Items
 					if (tooltip.Name == "Knockback")
 						idx = tooltips.IndexOf(tooltip);
 
-					for (int i = 6; i < 22; i++) // LegacyTooltip.6 is "insanely fast speed", LegacyTooltip.22 is "insane knockback"
+					for (int i = 6; i <= 22; i++) // LegacyTooltip.6 is "insanely fast speed", LegacyTooltip.22 is "insane knockback"
 					{
 						string text = Language.GetTextValue($"LegacyTooltip.{i}");
 
 						if (tooltip.Text == text)
-							tooltip.Text = Language.GetTextValue($"Mods.Terratweaks.LegacyTooltip.{i}", i < 14 ? item.useAnimation : item.knockBack);
+							tooltip.Text = Language.GetTextValue($"Mods.Terratweaks.LegacyTooltip.{i}", i < 14 ? item.useAnimation : (float)Math.Round(item.knockBack, 2));
 					}
 				}
 
