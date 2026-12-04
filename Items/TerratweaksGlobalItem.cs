@@ -2147,11 +2147,14 @@ namespace Terratweaks.Items
 	{
 		public override void SetStaticDefaults()
 		{
-			ItemID.Sets.KillsToBanner[ItemID.CochinealBeetleBanner] = 25;
-			ItemID.Sets.KillsToBanner[ItemID.LacBeetleBanner] = 25;
-			ItemID.Sets.KillsToBanner[ItemID.CyanBeetleBanner] = 25;
-			ItemID.Sets.KillsToBanner[ItemID.SquidBanner] = 25;
-			ItemID.Sets.KillsToBanner[ItemID.SeaSnailBanner] = 25;
+			if (Terratweaks.Config.EzDyeBanners)
+			{
+				ItemID.Sets.KillsToBanner[ItemID.CochinealBeetleBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.LacBeetleBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.CyanBeetleBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.SquidBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.SeaSnailBanner] = 25;
+			}
 		}
 	}
 
