@@ -2155,6 +2155,14 @@ namespace Terratweaks.Items
 				ItemID.Sets.KillsToBanner[ItemID.SquidBanner] = 25;
 				ItemID.Sets.KillsToBanner[ItemID.SeaSnailBanner] = 25;
 			}
+
+			if (Terratweaks.Config.EzCaveBanners)
+			{
+				ItemID.Sets.KillsToBanner[ItemID.EnchantedSwordBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.CursedHammerBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.CrimsonAxeBanner] = 25;
+				ItemID.Sets.KillsToBanner[ItemID.RockGolemBanner] = 25;
+			}
 		}
 	}
 

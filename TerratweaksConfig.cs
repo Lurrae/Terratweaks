@@ -225,6 +225,10 @@ namespace Terratweaks
 		[DefaultValue(true)]
 		public bool EzDyeBanners { get; set; }
 
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool EzCaveBanners { get; set; }
+
 		[DefaultValue(false)]
 		public bool SmartMimics { get; set; }
 
