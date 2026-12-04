@@ -189,10 +189,9 @@ namespace Terratweaks.Calamitweaks
 			if (item.TryGetGlobalItem(out BossSummonStuff globalItem))
 			{
 				var ogConsumable = globalItem.OriginalConsumableValue;
-				var ogMaxStack = globalItem.OriginalMaxStackValue;
 
-				if (ogConsumable.HasValue && ogMaxStack.HasValue)
-					return ItemID.Sets.SortingPriorityBossSpawns[item.type] != -1 && ((!ogConsumable.Value && ogMaxStack.Value == 1) || (ogConsumable.Value && (item.ResearchUnlockCount == 1 || item.ResearchUnlockCount == 3)));
+				if (ogConsumable.HasValue)
+					return ItemID.Sets.SortingPriorityBossSpawns[item.type] != -1 && ((!ogConsumable.Value && item.maxStack == 1) || (ogConsumable.Value && (item.ResearchUnlockCount == 1 || item.ResearchUnlockCount == 3)));
 			}
 
 			return ItemID.Sets.SortingPriorityBossSpawns[item.type] != -1 && ((!item.consumable && item.maxStack == 1) || (item.consumable && (item.ResearchUnlockCount == 1 || item.ResearchUnlockCount == 3)));

@@ -1126,9 +1126,6 @@ namespace Terratweaks.Items
 			if (item == null)
 				return false;
 
-			if (skipCalItems && ModLoader.TryGetMod("CalamityMod", out Mod calamity) && (item.ModItem == null || item.ModItem.Mod.Name.Equals(calamity.Name)))
-				return false;
-
 			if (checkGlobalItem && item.TryGetGlobalItem(out BossSummonStuff globalItem))
 			{
 				var ogConsumable = globalItem.OriginalConsumableValue;
@@ -1365,10 +1362,7 @@ namespace Terratweaks.Items
 			{
 				if (!item.GetGlobalItem<BossSummonStuff>().OriginalConsumableValue.HasValue)
 					item.GetGlobalItem<BossSummonStuff>().OriginalConsumableValue = item.consumable;
-				if (!item.GetGlobalItem<BossSummonStuff>().OriginalMaxStackValue.HasValue)
-					item.GetGlobalItem<BossSummonStuff>().OriginalMaxStackValue = item.maxStack;
 				item.consumable = false;
-				item.maxStack = 1;
 			}
 		}
 
@@ -2172,6 +2166,5 @@ namespace Terratweaks.Items
 		public override bool InstancePerEntity => true;
 
 		public bool? OriginalConsumableValue = null;
-		public int? OriginalMaxStackValue = null;
 	}
 }

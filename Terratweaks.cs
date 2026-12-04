@@ -271,50 +271,6 @@ namespace Terratweaks
 					NPCID.Sets.CantTakeLunchMoney[npc.type] = true;
 				}
 			}
-
-			if (Config.NonConsumableBossSummons)
-			{
-				foreach (Item item in ContentSamples.ItemsByType.Values)
-				{
-					// If we're checking a vanilla item, we need to make sure Calamity's changes aren't reverted,
-					// because if they are we don't want to change the research count since they're still actually consumable
-					if (item.ModItem == null)
-					{
-						if (ModLoader.HasMod("CalamityMod") && Calamitweaks.ConsumableCalBossSummons)
-							continue;
-
-						bool bossSummonFilter = ModLoader.HasMod("CalamityMod") ? !item.consumable && item.maxStack == 1 : item.consumable && item.ResearchUnlockCount == 3;
-
-						if (item.TryGetGlobalItem(out BossSummonStuff globalItem))
-						{
-							var ogConsumable = globalItem.OriginalConsumableValue;
-
-							// If Calamity isn't present or the config option isn't active, we can just check if the item has Calamity's boss summon stats
-							if (ogConsumable.HasValue)
-							{
-								bossSummonFilter = ModLoader.HasMod("CalamityMod") ? !ogConsumable.Value && item.maxStack == 1 : ogConsumable.Value && item.ResearchUnlockCount == 3;
-
-								if (ItemID.Sets.SortingPriorityBossSpawns[item.type] != -1 && bossSummonFilter)
-								{
-									item.ResearchUnlockCount = 1;
-									continue;
-								}
-							}
-						}
-
-						if (ItemID.Sets.SortingPriorityBossSpawns[item.type] != -1 && bossSummonFilter)
-						{
-							item.ResearchUnlockCount = 1;
-						}
-					}
-					// Non-vanilla items that aren't from Calamity just have their research count set to 1
-					// Calamity items are handled by Calamitweaks code
-					else if (ItemChanges.IsBossSummon(item))
-					{
-						item.ResearchUnlockCount = 1;
-					}
-				}
-			}
 		}
 
 		public override object Call(params object[] args)

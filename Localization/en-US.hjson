@@ -821,11 +821,9 @@ Mods: {
 					Label: "[i:SuspiciousLookingEye] Non-Consumable Boss Summons"
 					Tooltip:
 						'''
-						Mirrors the changes Calamity makes to boss summons, setting the max stack size of all boss summons to 1 and making them non-consumable
-						Additionally, the number of items needed to research boss summons is reduced from the usual value of 3 to 1
-						If Calamity is active, the max stack size and non-consumability changes are not applied to vanilla/Calamity items since Calamity already covers them,
-						but the research count of vanilla boss summons will still be changed!
-						If the Calamitweaks config option to make its boss summons consumable is active, this config option has no effect on vanilla or Calamity items
+						Makes every item recognized by the game as a boss summon not consumable
+						When enabled alongside the Calamitweaks config option that reverts its changes to boss summons, all vanilla and Calamity summons
+						will be made non-consumable while also reverting Calamity's max stack size changes
 						'''
 				}
 
@@ -1082,6 +1080,15 @@ Mods: {
 						Bosses and certain enemies aren't slowed as much by Chilled, but can still be affected (with some exceptions, like Deerclops being fully immune)
 						This config option by itself does not inflict Chilled on enemies in any way. It is solely intended to be used alongside the "Frostburn Arrow Rework" above
 						Additionally, certain enemies are hard-coded to be immune to Chilled. This list of enemies does not natively include most modded enemies, but due to checking various content sets it is possible for modded enemies to be supported
+						'''
+				}
+
+				EzCaveBanners: {
+					Label: "[i:EnchantedSwordBanner] [i:RockGolemBanner] Reduced Underground Enemy Banner Kill Counts"
+					Tooltip:
+						'''
+						Reduces the kill count of the banners of a few annoyingly rare underground enemies from 50 to 25
+						This affects the Enchanted Sword, Cursed Hammer, Crimson Axe, and Rock Golem
 						'''
 				}
 			}
@@ -1781,9 +1788,11 @@ Mods: {
 					Label: "[i:SuspiciousLookingEye] Consumable Calamity Boss Summons"
 					Tooltip:
 						'''
-						Reverts the changes Calamity makes to vanilla boss summons and updates most Calamity boss summons for parity
+						Reverts the changes Calamity makes to vanilla boss summons and updates most Calamity boss summons for parity;
+						this makes all boss summons consumable but allows them to stack up to 9999
 						The Starcore, Profaned Core, Rune of Kos, and Ceremonial Urn are not affected by this config option
-						This config option takes priority over the main Terratweaks config option to make boss summons non-consumable
+						If enabled alongside the main Terratweaks option for non-consumable boss summons, the stack size change will be
+						reverted but boss summons will remain non-consumable
 						'''
 				}
 
