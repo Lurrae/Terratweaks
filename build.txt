@@ -1,8 +1,8 @@
 displayName = Terratweaks
 author = Lurrae & Skulgan
-version = 1.6.6.5
+version = 1.6.6.6
 modReferences = TepigCore
-weakReferences = CalamityMod, ThoriumMod, EfficientNohits, AlchemistNPCLite, MagicStorage, CatalystMod, NoxusBoss, InfernumMode, CalamityFables, Fargowiltas, FargowiltasSouls, Spooky, AAModClassic
+weakReferences = CalamityMod, ThoriumMod, EfficientNohits, AlchemistNPCLite, MagicStorage, CatalystMod, NoxusBoss, InfernumMode, CalamityFables, Spooky, AAModClassic
 sortAfter = CalamityMod
 homepage = https://github.com/Lurrae/Terratweaks
 hideCode = false

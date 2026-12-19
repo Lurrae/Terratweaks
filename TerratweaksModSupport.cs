@@ -10,9 +10,9 @@ using CalamityMod.Items.Weapons.Ranged;
 using CalamityMod.Items.Weapons.Rogue;
 using CalamityMod.Items.Weapons.Summon;
 using EfficientNohits.Items;
-using FargowiltasSouls.Content.Buffs;
+/*using FargowiltasSouls.Content.Buffs;
 using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Buffs.Souls;*/
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -223,7 +223,7 @@ namespace Terratweaks
 		}
 	}
 
-	[JITWhenModsEnabled("FargowiltasSouls")]
+	/*[JITWhenModsEnabled("FargowiltasSouls")]
 	public class FargoSoulsSupport : ModSystem
 	{
 		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("FargowiltasSouls");
@@ -240,5 +240,5 @@ namespace Terratweaks
 			// Cold debuffs
 			TerratweaksContentSets.ColdDebuff[ModContent.BuffType<HypothermiaBuff>()] = true;
 		}
-	}
+	}*/
 }

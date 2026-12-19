@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Items.BossBags;
+/*using FargowiltasSouls.Content.Items.BossBags;
 using FargowiltasSouls.Content.Items.Materials;
 using FargowiltasSouls.Core.ItemDropRules.Conditions;
 using Terraria;
@@ -23,4 +23,4 @@ namespace Terratweaks.FargoTweaks
 			}
 		}
 	}
-}
+}*/

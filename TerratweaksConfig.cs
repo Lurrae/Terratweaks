@@ -77,7 +77,7 @@ namespace Terratweaks
 
 		public AlchTweaks alchemitweaks = new();
 
-		public EmodeTweaks eternitweaks = new();
+		//public EmodeTweaks eternitweaks = new();
 
 		public SpookyTweaks spookitweaks = new();
 
@@ -1119,7 +1119,7 @@ namespace Terratweaks
 		public bool DisableCustomPotions { get; set; }
 	}
 
-	[SeparatePage]
+	/*[SeparatePage]
 	public class EmodeTweaks
 	{
 		// Accessory Tweaks
@@ -1158,7 +1158,7 @@ namespace Terratweaks
 
 		// Town NPC Tweaks
 		//[Header("TownNpcTweaks")]
-	}
+	}*/
 
 	[SeparatePage]
 	public class SpookyTweaks

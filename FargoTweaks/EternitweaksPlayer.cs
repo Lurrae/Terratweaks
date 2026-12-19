@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Buffs.Masomode;
+/*using FargowiltasSouls.Content.Buffs.Masomode;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -22,4 +22,4 @@ namespace Terratweaks.FargoTweaks
 			}
 		}
 	}
-}
+}*/

@@ -1,4 +1,4 @@
-using FargowiltasSouls.Core.ModPlayers;
+/*using FargowiltasSouls.Core.ModPlayers;
 using System;
 using System.Reflection;
 using Terraria.ModLoader;
@@ -39,4 +39,4 @@ namespace Terratweaks.FargoTweaks
 			}
 		}
 	}
-}
+}*/

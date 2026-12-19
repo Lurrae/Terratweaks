@@ -183,7 +183,7 @@ namespace Terratweaks
 		public static TerratweaksConfig_Client ClientConfig => ModContent.GetInstance<TerratweaksConfig_Client>();
 		public static AlchTweaks Alchemitweaks => Config.alchemitweaks;
 		public static CalTweaks Calamitweaks => Config.calamitweaks;
-		public static EmodeTweaks Eternitweaks => Config.eternitweaks;
+		//public static EmodeTweaks Eternitweaks => Config.eternitweaks;
 		public static ThorTweaks Thoritweaks => Config.thoritweaks;
 		public static SpookyTweaks Spookitweaks => Config.spookitweaks;
 		public static AAClassicTweaks Ancientweaks_Classic => Config.ancientweaks_classic;
@@ -585,11 +585,11 @@ namespace Terratweaks
 								"alchemitweaks_disablecustompotions" or "disablecustomalchpotions" => Alchemitweaks.DisableCustomPotions,
 								"alchemitweaks_anticheese" or "alchemitweaks_infmoneyfix" or "architectinfmoneyfix" or "architectanticheese" => Alchemitweaks.AntiCheese,
 
-								"eternitweaks_lightningbuff" or "eternitweaks_emodelightningbuff" or "emodelightningbuff" => Eternitweaks.EmodeLightningBuff,
+								/*"eternitweaks_lightningbuff" or "eternitweaks_emodelightningbuff" or "emodelightningbuff" => Eternitweaks.EmodeLightningBuff,
 								"eternitweaks_noenvdebuffs" or "noemodeenvdebuffs" => Eternitweaks.NoEnvironmentalDebuffs,
 								"eternitweaks_noclasssealdebuffs" or "noemodeclasssealdebuffs" => Eternitweaks.NoClassSealDebuffs,
 								"eternitweaks_eternalenergyaccessibility" or "eternitweaks_eternalenergyoutsideemode" or "eternalenergyaccessibility" or "eternalenergyoutsideemode" => Eternitweaks.EternalEnergyAccessibility,
-
+								*/
 								"spookitweaks_betterwateringgourd" or "betterwateringgourd" => Spookitweaks.BetterWateringGourd,
 
 								"ancientweaks_yamatadisablessi" or "yamatadisablessi" => Spookitweaks.BetterWateringGourd,

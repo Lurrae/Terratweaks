@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Projectiles.Masomode;
+/*using FargowiltasSouls.Content.Projectiles.Masomode;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
@@ -35,4 +35,4 @@ namespace Terratweaks.FargoTweaks
 			}
 		}
 	}
-}
+}*/
