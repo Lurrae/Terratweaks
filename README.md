@@ -1,6 +1,14 @@
 # What is Terratweaks?
 Terratweaks is a mod for tModLoader on Terraria 1.4.4.9 which adds an enormous number of toggleable changes, or "tweaks", to the base game. Terratweaks also includes sets of toggles for certain popular mods- like Calamitweaks for the Calamity Mod or Thoritweaks for the Thorium Mod.
 
+# How do I install Terratweaks?
+Under normal circumstances, Terratweaks can be installed from tModLoader's Steam Workshop page on Steam, as well as through the in-game Mod Browser. After being installed once, Terratweaks, like any other Terraria mod, will automatically update itself when the game launches.<br/>
+However, if for some reason the Steam Workshop is down or the mod isn't updating, or if you need a previous version of Terratweaks for whatever reason, the "releases" page here on GitHub contains all versions from v1.6.6.6 onwards as `.tmod` files. These can be downloaded and installed into Terraria through the following process:
+1. Find the version of Terratweaks you want to download. I believe the most recent release will always be at the top, and it will always be labeled as such, making it easy to find the most recent mod version.
+2. Download the `Terratweaks.tmod` file. You can also optionally choose to download the mod's source code as a zipped archive if you'd like, but the instructions below are for the `.tmod` file specifically and will not work if you choose the "Source code (zip)" or "Source code (tar.gz)" options.
+3. Save the file into the `C:\Users\[your PC user's name]\Documents\My Games\Terraria\tModLoader\ModSources` folder (note: I believe the folder path may be different on Mac/Linux, but as long as you can find your Documents folder you should be fine?)
+4. Boot up tModLoader through Steam, and you should now have a new version of Terratweaks!
+
 # What does Terratweaks add?
 Terratweaks currently has far too many individual toggles for me to list them all here. I'm hoping to figure out some way to publish a comprehensive list of all the toggles somewhere, maybe on a Github Wiki? For now, though, I'll just list all of the categories that currently exist:
 * Terratweaks' main server config file (`TerratweaksConfig`) contains the vast majority of Terratweaks' features. In addition to being able to access cross-mod configuration options from here (more on those below), there are X categories of tweaks:
@@ -27,11 +35,3 @@ Terratweaks currently has far too many individual toggles for me to list them al
   * Alchemitweaks - Contains toggles that affect features in the Alchemist NPC Lite mod. Note that Alchemitweaks' features do NOT apply to the full version of the Alchemist NPC mod!
   * Eternitweaks - Contains toggles that affect features in the Fargo's Souls Mod. This section was removed in Terratweaks v1.6.6.6 due to breaking with the 2.0 update of that mod, but it will be returning soon!
   * Spookitweaks - Contains toggles that affect features in the Spooky Mod. Currently only has one feature: Better Watering Gourd, which allows you to control the exact odds of getting extra seeds and blooms with the Watering Gourd's buff active
-
-# How do I install Terratweaks?
-Under normal circumstances, Terratweaks can be installed from tModLoader's Steam Workshop page on Steam, as well as through the in-game Mod Browser. After being installed once, Terratweaks, like any other Terraria mod, will automatically update itself when the game launches.<br/>
-However, if for some reason the Steam Workshop is down or the mod isn't updating, or if you need a previous version of Terratweaks for whatever reason, the "releases" page here on GitHub contains all versions from v1.6.6.6 onwards as `.tmod` files. These can be downloaded and installed into Terraria through the following process:
-1. Find the version of Terratweaks you want to download. I believe the most recent release will always be at the top, and it will always be labeled as such, making it easy to find the most recent mod version.
-2. Download the `Terratweaks.tmod` file. You can also optionally choose to download the mod's source code as a zipped archive if you'd like, but the instructions below are for the `.tmod` file specifically and will not work if you choose the "Source code (zip)" or "Source code (tar.gz)" options.
-3. Save the file into the `C:\Users\[your PC user's name]\Documents\My Games\Terraria\tModLoader\ModSources` folder (note: I believe the folder path may be different on Mac/Linux, but as long as you can find your Documents folder you should be fine?)
-4. Boot up tModLoader through Steam, and you should now have a new version of Terratweaks!
