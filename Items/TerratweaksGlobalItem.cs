@@ -967,16 +967,15 @@ namespace Terratweaks.Items
 			if (item.type == ItemID.UmbrellaHat && Terratweaks.Config.UmbrellaHatRework)
 			{
 				item.vanity = false;
-				item.accessory = true;
-				item.headSlot = -1;
 			}
 		}
 
-		public override void UpdateVanity(Item item, Player player)
+		public override void UpdateEquip(Item item, Player player)
 		{
 			if (item.type == ItemID.UmbrellaHat && Terratweaks.Config.UmbrellaHatRework)
 			{
-				player.GetModPlayer<InputPlayer>().umbrellaHatVanity = true;
+				player.noFallDmg = true;
+				player.GetModPlayer<InputPlayer>().umbrellaHat = true;
 			}
 		}
 
@@ -984,13 +983,6 @@ namespace Terratweaks.Items
 		{
 			SentryAccSetting dd2AccsStack = Terratweaks.Config.StackableDD2Accs;
 
-			if (item.type == ItemID.UmbrellaHat && Terratweaks.Config.UmbrellaHatRework)
-			{
-				player.noFallDmg = true;
-				player.GetModPlayer<InputPlayer>().umbrellaHat = true;
-				player.GetModPlayer<InputPlayer>().umbrellaHatVanity = !hideVisual;
-			}
-			
 			if (dd2AccsStack == SentryAccSetting.Limited)
 			{
 				if (item.type == ItemID.ApprenticeScarf || item.type == ItemID.SquireShield)

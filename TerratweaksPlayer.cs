@@ -522,13 +522,11 @@ namespace Terratweaks
 	{
 		public bool showInferno = true;
 		public bool umbrellaHat;
-		public bool umbrellaHatVanity;
 		public bool inGravGlobeRange;
 
 		public override void ResetEffects()
 		{
 			umbrellaHat = false;
-			umbrellaHatVanity = false;
 		}
 
 		public override void PostUpdateEquips()
@@ -590,15 +588,6 @@ namespace Terratweaks
 
 					CombatText.NewText(Player.getRect(), Color.White, Language.GetTextValue(fPlr.isAutoFishing ? "Mods.Terratweaks.Common.AutoFish_On" : "Mods.Terratweaks.Common.AutoFish_Off"));
 				}
-			}
-		}
-
-		public override void FrameEffects()
-		{
-			// Draw Umbrella Hat on the player's head if it's equipped as an accessory
-			if (umbrellaHatVanity)
-			{
-				Player.head = ArmorIDs.Head.UmbrellaHat;
 			}
 		}
 
