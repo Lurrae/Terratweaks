@@ -430,7 +430,7 @@ namespace Terratweaks.Calamitweaks
 				if (item.type == ModContent.ItemType<DeificAmulet>() || item.type == ModContent.ItemType<RampartofDeities>())
 				{
 					TooltipLine line = tooltips.First(t => t.Name.Equals("Tooltip0"));
-					tooltips.Insert(tooltips.IndexOf(line) + 1, new TooltipLine(Mod, "MythsEffect", Language.GetTextValue("ItemTooltip.CharmofMyths")));
+					TooltipChanges.InsertNewLineAfterIdx(tooltips, tooltips.IndexOf(line), new TooltipLine(Mod, "MythsEffect", Language.GetTextValue("ItemTooltip.CharmofMyths")));
 				}
 			}
 
@@ -440,20 +440,19 @@ namespace Terratweaks.Calamitweaks
 				if (item.type == ModContent.ItemType<OrnateShield>())
 				{
 					TooltipLine line = tooltips.FindLast(t => t.Name.Contains("Tooltip"));
-					tooltips.Insert(tooltips.IndexOf(line) + 1, new TooltipLine(Mod, "ColdImmunity", Language.GetTextValue("Mods.Terratweaks.Common.OrnateShieldTip")));
+					TooltipChanges.InsertNewLineAfterIdx(tooltips, tooltips.IndexOf(line), new TooltipLine(Mod, "ColdImmunity", Language.GetTextValue("Mods.Terratweaks.Common.OrnateShieldTip")));
 				}
 
 				// Asgard's Valor and Asgardian Aegis - Now inherit Shield of the Ocean and Deep Diver's effects
 				if (item.type == ModContent.ItemType<AsgardsValor>() || item.type == ModContent.ItemType<AsgardianAegis>())
 				{
 					TooltipLine line = tooltips.FindLast(t => t.Name.Contains("Tooltip"));
-					tooltips.Insert(tooltips.IndexOf(line) + 1, new TooltipLine(Mod, "MoreShields", Language.GetTextValue("Mods.Terratweaks.Common.AsgardTip")));
+					int idx = tooltips.IndexOf(line);
+					TooltipChanges.InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "MoreShields", Language.GetTextValue("Mods.Terratweaks.Common.AsgardTip")));
 					
 					// Chromatic Cloak tooltip
 					if (Terratweaks.Config.AllEncompassingAnkhShield)
-					{
-						tooltips.Insert(tooltips.IndexOf(line) + 2, new TooltipLine(Mod, "ShimmerTip", Language.GetTextValue("ItemTooltip.ShimmerCloak")));
-					}
+						TooltipChanges.InsertNewLineAfterIdx(tooltips, idx + 1, new TooltipLine(Mod, "ShimmerTip", Language.GetTextValue("ItemTooltip.ShimmerCloak")));
 				}
 			}
 

@@ -15,6 +15,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terratweaks.Buffs;
 using Terratweaks.Tiles;
+using static AAModClassic._Content.Stars._PostMoonlord.Items._BossEquinoxWorms.BossStandard.EquinoxWormsTreasureBag;
 using static Terraria.ModLoader.ModContent;
 
 namespace Terratweaks.Items
@@ -254,6 +255,18 @@ namespace Terratweaks.Items
 			}
 		}
 
+		public static void InsertNewLineAfterIdx(List<TooltipLine> tooltips, int idx, TooltipLine newLine)
+		{
+			int targetIdx = idx + 1;
+
+			// Note: I don't know if this whole thing is necessary, since I *think* the only problem was with the Estimated DPS line which was caused by something else
+			//		 I'm still leaving it in just in case tho, it's better to have a failsafe and not need it than not have a failsafe and find out later you needed it
+			if (targetIdx >= tooltips.Count)
+				tooltips.Add(newLine);
+			else
+				tooltips.Insert(targetIdx, newLine);
+		}
+
 		public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
 		{
 			int idx = -1;
@@ -279,7 +292,7 @@ namespace Terratweaks.Items
 				{
 					float realShootSpeed = item.shootSpeed * (ContentSamples.ProjectilesByType[item.shoot].extraUpdates + 1);
 					realShootSpeed = (float)Math.Round(realShootSpeed, 2); // Round velocity to 2 digits
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "Velocity", Language.GetTextValue("Mods.Terratweaks.LegacyTooltip.V", realShootSpeed)));
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "Velocity", Language.GetTextValue("Mods.Terratweaks.LegacyTooltip.V", realShootSpeed)));
 					velIdx = idx + 1;
 				}
 			}
@@ -346,16 +359,10 @@ namespace Terratweaks.Items
 							string hoverHoriSpd = $"{Math.Round(hoverHoriSpdMult * (216000 / 42240), 2)} mph";
 							float hoverHoriAccel = wingStats.DownHoverAccelerationMult * 100;
 
-							TooltipLine wingStatsTip = new(Mod, "WingStats", Language.GetTextValue("Mods.Terratweaks.Common.WingStats_Hover", flyTime, maxHoriSpd, horiAccel, hoverHoriSpd, hoverHoriAccel));
-
-							tooltips.Insert(idx + 1, wingStatsTip);
+							InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "WingStats", Language.GetTextValue("Mods.Terratweaks.Common.WingStats_Hover", flyTime, maxHoriSpd, horiAccel, hoverHoriSpd, hoverHoriAccel)));
 						}
 						else
-						{
-							TooltipLine wingStatsTip = new(Mod, "WingStats", Language.GetTextValue("Mods.Terratweaks.Common.WingStats", flyTime, maxHoriSpd, horiAccel));
-
-							tooltips.Insert(idx + 1, wingStatsTip);
-						}
+							InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "WingStats", Language.GetTextValue("Mods.Terratweaks.Common.WingStats", flyTime, maxHoriSpd, horiAccel)));
 					}
 				}
 			}
@@ -369,8 +376,10 @@ namespace Terratweaks.Items
 					idx = tooltips.IndexOf(tooltip);
 				}
 
-				if (velIdx != -1 && velIdx > idx)
-					idx = velIdx;
+				// Increase index by 1 if we have a velocity tooltip
+				// This ensures that the estimated DPS line always comes after the velocity line, without apparently breaking literally everything like setting idx = velIdx used to do
+				if (velIdx != -1)
+					idx += 1;
 
 				if (Main.LocalPlayer.accDreamCatcher && idx != -1)
 				{
@@ -379,7 +388,7 @@ namespace Terratweaks.Items
 
 					if (item.damage > 0 && !item.accessory && !item.IsACoin)
 					{
-						tooltips.Insert(idx + 1, dpsLine);
+						InsertNewLineAfterIdx(tooltips, idx, dpsLine);
 					}
 				}
 			}
@@ -422,10 +431,7 @@ namespace Terratweaks.Items
 					}
 
 					if (idx != -1)
-					{
-						TooltipLine line = new(Mod, "UmbrellaHatTip", Language.GetTextValue("Mods.Terratweaks.Common.ReworkedUmbrellaHatTip"));
-						tooltips.Insert(idx + 1, line);
-					}
+						InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "UmbrellaHatTip", Language.GetTextValue("Mods.Terratweaks.Common.ReworkedUmbrellaHatTip")));
 				}
 			}
 
@@ -459,7 +465,7 @@ namespace Terratweaks.Items
 				}
 
 				if (idx > -1)
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "SoldByDyeTrader", Language.GetTextValue("Mods.Terratweaks.Common.SoldByDyeTrader")) { OverrideColor = Color.SlateBlue });
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "SoldByDyeTrader", Language.GetTextValue("Mods.Terratweaks.Common.SoldByDyeTrader")) { OverrideColor = Color.SlateBlue });
 			}
 
 			// Find the last tooltip line that describes the item's effects (i.e, no flavor text)
@@ -475,28 +481,28 @@ namespace Terratweaks.Items
 			if (Terratweaks.ClientConfig.EstimatedDPS && idx != -1)
 			{
 				if (item.type == ItemID.DPSMeter || item.type == ItemID.GoblinTech)
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "DpsMeterExtraTip", Language.GetTextValue("Mods.Terratweaks.Common.DpsMeterExtraTip")));
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "DpsMeterExtraTip", Language.GetTextValue("Mods.Terratweaks.Common.DpsMeterExtraTip")));
 			}
 
 			// Add a line to the Gravity Globe
 			if (Terratweaks.Config.PlaceableGravGlobe && idx != -1)
 			{
 				if (item.type == ItemID.GravityGlobe)
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "GravGlobeExtraTip", Language.GetTextValue("Mods.Terratweaks.Common.GravGlobeExtraTip")));
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "GravGlobeExtraTip", Language.GetTextValue("Mods.Terratweaks.Common.GravGlobeExtraTip")));
 			}
 
 			// Add a line to the Hammush
 			if (Terratweaks.ClientConfig.HammushTooltip && idx != -1)
 			{
 				if (item.type == ItemID.Hammush)
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "hammushTip", Language.GetTextValue("Mods.Terratweaks.Common.HammushExtraTip")));
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "HammushTip", Language.GetTextValue("Mods.Terratweaks.Common.HammushExtraTip")));
 			}
 
 			// Add a line to Spectre Boots and its upgrades
 			if (Terratweaks.Config.SpectreNeedsDunerider && idx != -1)
 			{
 				if (ModifiedStatsTip.SpectreBootsUpgrades.Contains(item.type))
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "DuneriderEffect", Language.GetTextValue("Mods.Terratweaks.Common.DuneriderEffect")));
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "DuneriderEffect", Language.GetTextValue("Mods.Terratweaks.Common.DuneriderEffect")));
 			}
 
 			// Add a line to accessories which allow auto-fishing
@@ -508,7 +514,7 @@ namespace Terratweaks.Items
 					if (Terratweaks.AutoFishingKeybind.GetAssignedKeys().Count > 0)
 						keybind = Terratweaks.AutoFishingKeybind.GetAssignedKeys()[0];
 
-					tooltips.Insert(idx + 1, new TooltipLine(Mod, "AutoFishingTip", Language.GetTextValue("Mods.Terratweaks.Common.AutoFishingTip", keybind)));
+					InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "AutoFishingTip", Language.GetTextValue("Mods.Terratweaks.Common.AutoFishingTip", keybind)));
 				}
 			}
 
@@ -525,7 +531,7 @@ namespace Terratweaks.Items
 					{
 						OverrideColor = new Color(138, 138, 138)
 					};
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 				}
 				// List if an item has been consumed for permanent buffs
 				else
@@ -538,7 +544,7 @@ namespace Terratweaks.Items
 							{
 								OverrideColor = new Color(138, 138, 138)
 							};
-							tooltips.Insert(idx + 1, line);
+							InsertNewLineAfterIdx(tooltips, idx, line);
 						}
 					}
 				}
@@ -553,21 +559,21 @@ namespace Terratweaks.Items
 					{
 						OverrideColor = ItemRarity.GetColor(ItemRarityID.LightRed)
 					};
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 				}
 			}
 
 			// Add a line to boss summons that have been made non-consumable
 			if (Terratweaks.Config.NonConsumableBossSummons && idx != -1 && ItemChanges.IsBossSummon(item))
 			{
-				tooltips.Insert(idx + 1, new TooltipLine(Mod, "NotConsumable", Language.GetTextValue("Mods.Terratweaks.Common.NotConsumable")));
+				InsertNewLineAfterIdx(tooltips, idx, new TooltipLine(Mod, "NotConsumable", Language.GetTextValue("Mods.Terratweaks.Common.NotConsumable")));
 			}
 
 			// Add an extra line to Warmth Potion's tooltip to account for its new Chilled/Frozen immunity
 			if (Terratweaks.Config.WarmthGivesColdImmunity && idx != -1 && item.type == ItemID.WarmthPotion)
 			{
 				TooltipLine line = new(Mod, "WarmthPotionExtraTip", Language.GetTextValue("Mods.Terratweaks.Common.WarmthPotionExtraTip"));
-				tooltips.Insert(idx + 1, line);
+				InsertNewLineAfterIdx(tooltips, idx, line);
 			}
 
 			// Any item that says "grants immunity to fire blocks" should now say "grants immunity to fire blocks and On Fire!"
@@ -586,7 +592,7 @@ namespace Terratweaks.Items
 			if (Terratweaks.Config.AllEncompassingAnkhShield && idx != -1 && item.type == ItemID.AnkhShield)
 			{
 				TooltipLine line = new(Mod, "ShimmerPhasingTip", Language.GetTextValue("ItemTooltip.ShimmerCloak"));
-				tooltips.Insert(idx + 1, line);
+				InsertNewLineAfterIdx(tooltips, idx, line);
 			}
 
 			// Add/replace some lines for accessories with removed diminishing returns
@@ -624,7 +630,7 @@ namespace Terratweaks.Items
 					else
 						line.Text = Language.GetTextValue("CommonItemTooltip.PercentIncreasedMagicDamageCritChance", 10);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 				}
 			}
 
@@ -705,7 +711,7 @@ namespace Terratweaks.Items
 					if (NPC.downedMoonlord)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -717,7 +723,7 @@ namespace Terratweaks.Items
 					if (NPC.downedPlantBoss)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -729,7 +735,7 @@ namespace Terratweaks.Items
 					if (DownedMechBossAll())
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -741,7 +747,7 @@ namespace Terratweaks.Items
 					if (NPC.downedMechBoss3)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -753,7 +759,7 @@ namespace Terratweaks.Items
 					if (NPC.downedMechBoss2)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -765,7 +771,7 @@ namespace Terratweaks.Items
 					if (NPC.downedMechBoss1)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -777,7 +783,7 @@ namespace Terratweaks.Items
 					if (NPC.downedQueenSlime)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 
@@ -789,7 +795,7 @@ namespace Terratweaks.Items
 					if (Main.hardMode)
 						line.OverrideColor = ItemRarity.GetColor(ItemRarityID.Lime);
 
-					tooltips.Insert(idx + 1, line);
+					InsertNewLineAfterIdx(tooltips, idx, line);
 					continue;
 				}
 			}
