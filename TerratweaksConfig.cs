@@ -60,6 +60,13 @@ namespace Terratweaks
 		EnragedPlusArtifact
 	}*/
 
+	public enum EarlyLacewingSetting
+	{
+		Off,
+		Limited,
+		On
+	}
+
 	public class TerratweaksConfig : ModConfig
 	{
 		public override ConfigScope Mode => ConfigScope.ServerSide;
@@ -126,8 +133,8 @@ namespace Terratweaks
 		// Boss and Event Tweaks
 		[Header("BossTweaks")]
 
-		[DefaultValue(false)]
-		public bool EarlyLacewing { get; set; }
+		[DefaultValue(EarlyLacewingSetting.Off)]
+		public EarlyLacewingSetting EarlyLacewing { get; set; }
 
 		[DefaultValue(true)]
 		public bool NoLingeringProbes { get; set; }

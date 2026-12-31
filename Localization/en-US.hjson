@@ -947,7 +947,7 @@ Mods: {
 
 				EarlyLacewing: {
 					Label: "[i:EmpressButterfly] Early Prismatic Lacewing Spawns"
-					Tooltip: Allows Prismatic Lacewings to spawn as soon as Hardmode begins. Its other spawn conditions still apply
+					Tooltip: Allows Prismatic Lacewings to spawn either as soon as Hardmode begins, or after defeating any mechanical boss. Its other spawn conditions still apply
 				}
 
 				GoblinsDropCloth: {
@@ -1393,6 +1393,25 @@ Mods: {
 
 				EnragedPlusArtifact: {
 					Label: Defeat with Profaned Soul Artifact
+					Tooltip: ""
+				}
+			}
+
+			EarlyLacewingSetting: {
+				Tooltip: ""
+
+				Off: {
+					Label: Post-Plantera
+					Tooltip: ""
+				}
+
+				Limited: {
+					Label: Post-One Mech
+					Tooltip: ""
+				}
+
+				On: {
+					Label: Hardmode
 					Tooltip: ""
 				}
 			}

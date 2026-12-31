@@ -1176,9 +1176,13 @@ namespace Terratweaks.NPCs
 
 		public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo)
 		{
-			if (Terratweaks.Config.EarlyLacewing)
+			if (Terratweaks.Config.EarlyLacewing != EarlyLacewingSetting.Off)
 			{
-				if (MeetsVanillaLacewingConditions(spawnInfo) && Main.hardMode && !NPC.downedPlantBoss)
+				bool hardmode = Terratweaks.Config.EarlyLacewing == EarlyLacewingSetting.On && Main.hardMode;
+				bool postMech = Terratweaks.Config.EarlyLacewing == EarlyLacewingSetting.Limited && Main.hardMode && NPC.downedMechBossAny;
+				
+				// Checks for not having Plantera defeated so that we don't have double the Lacewing spawns post-Plantera
+				if (MeetsVanillaLacewingConditions(spawnInfo) && (hardmode || postMech) && !NPC.downedPlantBoss)
 				{
 					// 0.1 spawn weight basically means an early Lacewing spawn is 10x rarer than any vanilla NPC spawning
 					// This makes it *approximately* a 1/11 chance, slightly rarer than the Lacewing's ~10% chance normally
