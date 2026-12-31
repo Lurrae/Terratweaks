@@ -10,9 +10,11 @@ using CalamityMod.Items.Weapons.Ranged;
 using CalamityMod.Items.Weapons.Rogue;
 using CalamityMod.Items.Weapons.Summon;
 using EfficientNohits.Items;
-/*using FargowiltasSouls.Content.Buffs;
-using FargowiltasSouls.Content.Buffs.Masomode;
-using FargowiltasSouls.Content.Buffs.Souls;*/
+using FargowiltasSouls.Content.Buffs;
+using FargowiltasSouls.Content.Buffs.Eternity;
+using FargowiltasSouls.Content.Buffs.Souls;
+using FargowiltasSouls.Content.Items.Consumables;
+using FargowiltasSouls.Core.ModPlayers;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -223,22 +225,26 @@ namespace Terratweaks
 		}
 	}
 
-	/*[JITWhenModsEnabled("FargowiltasSouls")]
+	[JITWhenModsEnabled("FargowiltasSouls")]
 	public class FargoSoulsSupport : ModSystem
 	{
 		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("FargowiltasSouls");
 
 		public override void SetStaticDefaults()
 		{
+			// Permanent consumables
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<ConcentratedRainbowMatter>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().ConcentratedRainbowMatter;
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<DeerSinew>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().DeerSinew;
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<MutantsCreditCard>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().MutantsCreditCard;
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<MutantsDiscountCard>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().MutantsDiscountCard;
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<MutantsPact>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().MutantsPactSlot;
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<OrdinaryCarrot>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().OrdinaryCarrot;
+			TerratweaksContentSets.SingleUsePermBuffs[ModContent.ItemType<RabiesVaccine>()] = (Player p) => p.GetModPlayer<FargoSoulsPlayer>().RabiesVaccine;
+
 			// Hot debuffs
-			TerratweaksContentSets.HotDebuff[ModContent.BuffType<FlamesoftheUniverseBuff>()] = true;
 			TerratweaksContentSets.HotDebuff[ModContent.BuffType<ShadowflameBuff>()] = true;
 			TerratweaksContentSets.HotDebuff[ModContent.BuffType<TwinsInstallBuff>()] = true;
-			TerratweaksContentSets.HotDebuff[ModContent.BuffType<HellFireBuff>()] = true;
 			TerratweaksContentSets.HotDebuff[ModContent.BuffType<SolarFlareBuff>()] = true;
-
-			// Cold debuffs
-			TerratweaksContentSets.ColdDebuff[ModContent.BuffType<HypothermiaBuff>()] = true;
 		}
-	}*/
+	}
 }

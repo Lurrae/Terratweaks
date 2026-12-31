@@ -1447,7 +1447,7 @@ Mods: {
 						'''
 						Permanent buff items (such as the Vital Crystal) will display an extra tooltip line when they've been consumed
 						Life Crystals, Mana Crystals, and Life Fruits will display how many have been consumed instead
-						By default, Thorium and Calamity items are supported, but other mods' items are not natively supported
+						By default, Thorium, Calamity, Nycro's Nohit Efficiency, and Fargo's Souls items are supported, but other mods' items are not natively supported
 						'''
 				}
 
@@ -1923,24 +1923,14 @@ Mods: {
 
 				Tooltip: ""
 
-				NoEnvironmentalDebuffs: {
-					Label: No Environmental Debuffs
-					Tooltip: ""
-				}
-
-				NoClassSealDebuffs: {
-					Label: No Class Seal Debuffs
-					Tooltip: ""
-				}
-
-				EternalEnergyAccessibility: {
-					Label: Eternal Energy Accessibility
-					Tooltip: ""
-				}
-
 				EmodeLightningBuff: {
-					Label: Emode Lightning Buff
-					Tooltip: ""
+					Label: "[i:MusicBoxStorm] Storm Lightning Hazard Buff"
+					Tooltip:
+						'''
+						The thunder bolts that spawn during thunderstorms in Eternity Mode deal massively increased damage, putting them on par with boulders
+						(Base damage is increased from 60 (120 in Hardmode) to 280 (420 in Master Mode) with no Hardmode buff)
+						They also still inflict Electrified, so if you aren't careful thunder can be incredibly deadly without the right gear, even in lategame!
+						'''
 				}
 			}
 
