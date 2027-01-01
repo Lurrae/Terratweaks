@@ -2,93 +2,18 @@
 using System.ComponentModel;
 using Terraria;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
 using Terraria.ID;
 using System.Collections.Generic;
 using System.Linq;
 using Terratweaks.Items;
 
-namespace Terratweaks
+namespace Terratweaks.Config
 {
-	public enum DummySetting
-	{
-		Off,
-		Limited,
-		On
-	}
-
-	public enum SentryAccSetting
-	{
-		Off,
-		Limited,
-		On
-	}
-
-	public enum DamageVarianceSetting
-	{
-		Off,
-		Limited,
-		On
-	}
-
-	public enum CoinTheftSetting
-	{
-		Off,
-		Limited,
-		On
-	}
-
-	public enum SturdyLarvaeSetting
-	{
-		Off,
-		Env,
-		Peace,
-		Bee
-	}
-
-	public enum ConsumableBossSummonsSetting
-	{
-		Off,
-		ForceConsumable,
-		ForceNonConsumable
-	}
-
-	/*public enum ProfanedSoulCrystalSetting
-	{
-		Off,
-		OnlyEnraged,
-		EnragedPlusArtifact
-	}*/
-
-	public enum EarlyLacewingSetting
-	{
-		Off,
-		Limited,
-		On
-	}
-
 	public class TerratweaksConfig : ModConfig
 	{
 		public override ConfigScope Mode => ConfigScope.ServerSide;
 
 		private static ItemDefinition OldAutoFishingItem = new();
-
-		// Extra tweak categories
-		[Header("Categories")]
-
-		public CraftableUncraftables craftableUncraftables = new();
-
-		public CalTweaks calamitweaks = new();
-
-		public ThorTweaks thoritweaks = new();
-
-		public AlchTweaks alchemitweaks = new();
-
-		public EmodeTweaks eternitweaks = new();
-
-		public SpookyTweaks spookitweaks = new();
-
-		public AAClassicTweaks ancientweaks_classic = new();
 
 		// Block & biome tweaks
 		[Header("BlockBiomeTweaks")]
@@ -207,6 +132,69 @@ namespace Terratweaks
 
 		[DefaultValue(true)]
 		public bool WarmthGivesColdImmunity { get; set; }
+
+		// Crafting Recipes
+		[Header("Crafting")]
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool BiomeChestWeapons { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ClothierVoodooDoll { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(false)]
+		public bool ConvertibleMushrooms { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool DungeonFurniture { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool EarlyEchoBlocks { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool GemCritters { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool GeyserTraps { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool GoldenFurniture { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool HandWarmer { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool IceMirror { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool TempleTraps { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ObsidianFurniture { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool PlanterBoxes { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool StructureBanners { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool TeamBlocks { get; set; }
 
 		// Enemy Tweaks
 		[Header("EnemyTweaks")]
@@ -497,6 +485,53 @@ namespace Terratweaks
 		[DefaultValue(false)]
 		public bool HarmlessFallenStars { get; set; }
 
+		// Shimmer Transmutations
+		[Header("Shimmer")]
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerBiomeMimicDrops { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerBlackLens { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerBossDrops { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerBottomlessAndSponges { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerCounterweights { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerEnemySets { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool Gravestones { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool ShimmerDesertShards { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool PrehardUnobtainables { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool Moss { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
+		public bool Trophies { get; set; }
+
 		// Town NPC Tweaks
 		[Header("TownNpcTweaks")]
 
@@ -569,69 +604,6 @@ namespace Terratweaks
 
 		[DefaultValue(true)]
 		public bool StardustArmorBuff { get; set; }
-
-		public override bool NeedsReload(ModConfig pendingConfig)
-		{
-			if (pendingConfig is TerratweaksConfig pendingTtConfig)
-			{
-				// Check all craftable uncraftable configs for forced reloads
-				// TODO: This will need to be removed if/when tmod updates to check nested ReloadRequireds
-				if (craftableUncraftables.GemCritters != pendingTtConfig.craftableUncraftables.GemCritters ||
-					craftableUncraftables.PlanterBoxes != pendingTtConfig.craftableUncraftables.PlanterBoxes ||
-					craftableUncraftables.DungeonFurniture != pendingTtConfig.craftableUncraftables.DungeonFurniture ||
-					craftableUncraftables.GoldenFurniture != pendingTtConfig.craftableUncraftables.GoldenFurniture ||
-					craftableUncraftables.ObsidianFurniture != pendingTtConfig.craftableUncraftables.ObsidianFurniture ||
-					craftableUncraftables.StructureBanners != pendingTtConfig.craftableUncraftables.StructureBanners ||
-					craftableUncraftables.Moss != pendingTtConfig.craftableUncraftables.Moss ||
-					craftableUncraftables.Gravestones != pendingTtConfig.craftableUncraftables.Gravestones ||
-					craftableUncraftables.Trophies != pendingTtConfig.craftableUncraftables.Trophies ||
-					craftableUncraftables.ClothierVoodooDoll != pendingTtConfig.craftableUncraftables.ClothierVoodooDoll ||
-					craftableUncraftables.TempleTraps != pendingTtConfig.craftableUncraftables.TempleTraps ||
-					craftableUncraftables.ShimmerBottomlessAndSponges != pendingTtConfig.craftableUncraftables.ShimmerBottomlessAndSponges ||
-					craftableUncraftables.TeamBlocks != pendingTtConfig.craftableUncraftables.TeamBlocks ||
-					craftableUncraftables.PrehardUnobtainables != pendingTtConfig.craftableUncraftables.PrehardUnobtainables ||
-					craftableUncraftables.ShimmerBossDrops != pendingTtConfig.craftableUncraftables.ShimmerBossDrops ||
-					craftableUncraftables.GeyserTraps != pendingTtConfig.craftableUncraftables.GeyserTraps ||
-					craftableUncraftables.ShimmerBlackLens != pendingTtConfig.craftableUncraftables.ShimmerBlackLens ||
-					craftableUncraftables.EarlyEchoBlocks != pendingTtConfig.craftableUncraftables.EarlyEchoBlocks ||
-					craftableUncraftables.ConvertibleMushrooms != pendingTtConfig.craftableUncraftables.ConvertibleMushrooms)
-				{
-					return true;
-				}
-
-				// Check all Calamitweaks configs for forced reloads
-				// TODO: Ditto the above todo (remove if/when tmod fixes the issue that makes this necessary)
-				if (calamitweaks.AsgardsValorBuff != pendingTtConfig.calamitweaks.AsgardsValorBuff ||
-					calamitweaks.CombinedStationSupport != pendingTtConfig.calamitweaks.CombinedStationSupport ||
-					calamitweaks.ConsumableCalBossSummons != pendingTtConfig.calamitweaks.ConsumableCalBossSummons ||
-					calamitweaks.CraftableHostileTurrets != pendingTtConfig.calamitweaks.CraftableHostileTurrets ||
-					calamitweaks.DeificAmuletBuff != pendingTtConfig.calamitweaks.DeificAmuletBuff ||
-					calamitweaks.EzCalBanners != pendingTtConfig.calamitweaks.EzCalBanners ||
-					calamitweaks.RevertPickSpeedBuffs != pendingTtConfig.calamitweaks.RevertPickSpeedBuffs /*||
-					calamitweaks.EnragedProvDropsSoulCrystal != pendingTtConfig.calamitweaks.EnragedProvDropsSoulCrystal*/)
-				{
-					return true;
-				}
-
-				// Check all Thoritweaks configs for forced reloads
-				// TODO: Once again, ditto the above todos
-				if (thoritweaks.CombinedStationSupport != pendingTtConfig.thoritweaks.CombinedStationSupport ||
-					thoritweaks.ZenithRecipeOverhaul != pendingTtConfig.thoritweaks.ZenithRecipeOverhaul)
-				{
-					return true;
-				}
-
-				// Check all Alchemitweaks configs for forced reloads
-				// TODO: Once again, ditto the above todos
-				if (alchemitweaks.AntiCheese != pendingTtConfig.alchemitweaks.AntiCheese ||
-					alchemitweaks.DisableCustomPotions != pendingTtConfig.alchemitweaks.DisableCustomPotions)
-				{
-					return true;
-				}
-			}
-
-			return base.NeedsReload(pendingConfig);
-		}
 
 		public override void OnChanged()
 		{
@@ -740,494 +712,5 @@ namespace Terratweaks
 				UpdateAnAccList(ItemID.SpectreBoots, ModifiedStatsTip.SpectreBootsUpgrades);
 			}
 		}
-	}
-
-	public class TerratweaksConfig_Client : ModConfig
-	{
-		public override ConfigScope Mode => ConfigScope.ClientSide;
-
-		// Buff Tweaks
-		[Header("BuffTweaks")]
-
-		[DefaultValue(false)]
-		public bool OverrideSpelunkerGlow { get; set; }
-
-		[ColorNoAlpha]
-		[DefaultValue(typeof(Color), "255, 255, 255, 255")]
-		public Color TreasureGlowColor { get; set; }
-
-		[DefaultValue(false)]
-		public bool OverrideDangerGlow { get; set; }
-
-		[ColorNoAlpha]
-		[DefaultValue(typeof(Color), "255, 255, 255, 255")]
-		public Color DangerGlowColor { get; set; }
-
-		[DefaultValue(false)]
-		public bool OverrideHunterGlow { get; set; }
-
-		[ColorNoAlpha]
-		[DefaultValue(typeof(Color), "255, 255, 255, 255")]
-		public Color EnemyGlowColor { get; set; }
-
-		[ColorNoAlpha]
-		[DefaultValue(typeof(Color), "255, 255, 255, 255")]
-		public Color FriendlyGlowColor { get; set; }
-
-		// Misc. Tweaks
-		[Header("MiscTweaks")]
-
-		[DefaultValue(true)]
-		public bool NoRandomCrit { get; set; }
-
-		// Tooltip Tweaks
-		[Header("TooltipTweaks")]
-
-		[DefaultValue(true)]
-		public bool EstimatedDPS { get; set; }
-
-		[DefaultValue(true)]
-		public bool GrammarCorrections { get; set; }
-
-		[DefaultValue(true)]
-		public bool HammushTooltip { get; set; }
-
-		[DefaultValue(true)]
-		public bool HideFavoritedTips { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool HideItemModifiedTips { get; set; }
-
-		[DefaultValue(false)]
-		public bool HideMilestoneTips { get; set; }
-
-		[DefaultValue(true)]
-		public bool PermBuffTips { get; set; }
-
-		[DefaultValue(true)]
-		public bool StatsInTip { get; set; }
-
-		[DefaultValue(true)]
-		public bool WingStatsInTip { get; set; }
-
-		[DefaultValue(false)]
-		public bool NoOneDropLogo { get; set; }
-	}
-
-	[SeparatePage]
-	public class CraftableUncraftables
-	{
-		// Crafting Recipes
-		[Header("Crafting")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool BiomeChestWeapons { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ClothierVoodooDoll { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool ConvertibleMushrooms { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool DungeonFurniture { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool EarlyEchoBlocks { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool GemCritters { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool GeyserTraps { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool GoldenFurniture { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool HandWarmer { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool IceMirror { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool TempleTraps { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ObsidianFurniture { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool PlanterBoxes { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool StructureBanners { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool TeamBlocks { get; set; }
-
-		// Shimmer Transmutations
-		[Header("Shimmer")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerBiomeMimicDrops { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerBlackLens { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerBossDrops { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerBottomlessAndSponges { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerCounterweights { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerEnemySets { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool Gravestones { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ShimmerDesertShards { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool PrehardUnobtainables { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool Moss { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool Trophies { get; set; }
-	}
-
-	[SeparatePage]
-	public class CalTweaks
-	{
-		// Accessory Tweaks
-		[Header("AccTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool AsgardsValorBuff { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool DeificAmuletBuff { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool EarlyGrandGelatin { get; set; }
-
-		[DefaultValue(true)]
-		public bool RadiantInsigniaUpgradesFromAscendant { get; set; }
-
-		[DefaultValue(false)]
-		public bool SummonerAccBuffs { get; set; }
-
-		// Block and Biome Tweaks
-		//[Header("BlockBiomeTweaks")]
-		
-		// Boss and Event Tweaks
-		//[Header("BossTweaks")]
-
-		//[ReloadRequired]
-		//[DefaultValue(ProfanedSoulCrystalSetting.Off)]
-		//public ProfanedSoulCrystalSetting EnragedProvDropsSoulCrystal { get; set; }
-
-		// Calamity Fables Tweaks
-		[Header("FablesTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool EzFablesBanners { get; set; }
-
-		// Enemy Tweaks
-		[Header("EnemyTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool EzCalBanners { get; set; }
-
-		[DefaultValue(true)]
-		public bool NoPlantParticles { get; set; }
-
-		[DefaultValue(true)]
-		public bool NoWormParticles { get; set; }
-
-		// Gameplay Tweaks
-		[Header("GameplayTweaks")]
-
-		[DefaultValue(false)]
-		public bool DRBuffs { get; set; }
-
-		[DefaultValue(false)]
-		public bool NoDefenseDamage { get; set; }
-
-		[DefaultValue(false)]
-		public bool NoTimedDR { get; set; }
-
-		// General Item Tweaks
-		[Header("ItemTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool ConsumableCalBossSummons { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool OnionMasterMode { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool RevertPickSpeedBuffs { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ZenithRecipeOverhaul { get; set; }
-
-		// Infernum Tweaks
-		[Header("InfernumTweaks")]
-
-		[DefaultValue(false)]
-		public bool AllowGamerChairInInfernumScal { get; set; }
-
-		// Misc. tweaks
-		[Header("MiscTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool CombinedStationSupport { get; set; }
-
-		[DefaultValue(true)]
-		public bool NoLifestealCooldown { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool CraftableHostileTurrets { get; set; }
-
-		// Town NPC tweaks
-		[Header("TownNpcTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool NoPatreonNPCNames { get; set; }
-
-		// Wrath of the Gods Tweaks
-		[Header("WotgTweaks")]
-
-		[DefaultValue(false)]
-		public bool NoSilentRift { get; set; }
-	}
-
-	[SeparatePage]
-	public class ThorTweaks
-	{
-		// Accessory Tweaks
-		//[Header("AccTweaks")]
-
-		// Block and Biome Tweaks
-		[Header("BlockBiomeTweaks")]
-
-		[DefaultValue(false)]
-		public bool BombableADBlocks { get; set; }
-
-		// Boss and Event Tweaks
-		//[Header("BossTweaks")]
-
-		// Enemy Tweaks
-		//[Header("EnemyTweaks")]
-
-		// Gameplay Tweaks
-		//[Header("GameplayTweaks")]
-
-		// General Item Tweaks
-		[Header("ItemTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool ZenithRecipeOverhaul { get; set; }
-
-		// Misc. Tweaks
-		[Header("MiscTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool CombinedStationSupport { get; set; }
-
-		// Town NPC Tweaks
-		[Header("TownNpcTweaks")]
-
-		[DefaultValue(false)]
-		public bool EatCooksFoodInCombat { get; set; }
-	}
-
-	[SeparatePage]
-	public class AlchTweaks
-	{
-		// Accessory Tweaks
-		//[Header("AccTweaks")]
-
-		// Block and Biome Tweaks
-		//[Header("BlockBiomeTweaks")]
-
-		// Boss and Event Tweaks
-		//[Header("BossTweaks")]
-
-		// Enemy Tweaks
-		//[Header("EnemyTweaks")]
-
-		// Gameplay Tweaks
-		//[Header("GameplayTweaks")]
-
-		// General Item Tweaks
-		//[Header("ItemTweaks")]
-
-		// Misc. Tweaks
-		//[Header("MiscTweaks")]
-
-		// Town NPC Tweaks
-		[Header("TownNpcTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool AntiCheese { get; set; }
-
-		[ReloadRequired]
-		[DefaultValue(false)]
-		public bool DisableCustomPotions { get; set; }
-	}
-
-	[SeparatePage]
-	public class EmodeTweaks
-	{
-		// Accessory Tweaks
-		//[Header("AccTweaks")]
-
-		// Block and Biome Tweaks
-		//[Header("BlockBiomeTweaks")]
-
-		//[DefaultValue(false)]
-		//public bool NoEnvironmentalDebuffs { get; set; }
-
-		// Boss and Event Tweaks
-		//[Header("BossTweaks")]
-
-		//[DefaultValue(false)]
-		//public bool NoClassSealDebuffs { get; set; }
-
-		//[ReloadRequired]
-		//[DefaultValue(false)]
-		//public bool EternalEnergyAccessibility { get; set; }
-
-		// Enemy Tweaks
-		//[Header("EnemyTweaks")]
-
-		// Gameplay Tweaks
-		[Header("GameplayTweaks")]
-
-		[DefaultValue(true)]
-		public bool EmodeLightningBuff { get; set; }
-
-		// General Item Tweaks
-		//[Header("ItemTweaks")]
-
-		// Misc. Tweaks
-		//[Header("MiscTweaks")]
-
-		// Town NPC Tweaks
-		//[Header("TownNpcTweaks")]
-	}
-
-	[SeparatePage]
-	public class SpookyTweaks
-	{
-		// Accessory Tweaks
-		//[Header("AccTweaks")]
-
-		// Block and Biome Tweaks
-		//[Header("BlockBiomeTweaks")]
-
-		// Boss and Event Tweaks
-		//[Header("BossTweaks")]
-
-		// Enemy Tweaks
-		//[Header("EnemyTweaks")]
-
-		// Gameplay Tweaks
-		//[Header("GameplayTweaks")]
-
-		// General Item Tweaks
-		[Header("ItemTweaks")]
-		
-		[Slider]
-		[Range(1,10)]
-		[DefaultValue(7)]
-		public int BetterWateringGourd { get; set; }
-
-		// Misc. Tweaks
-		//[Header("MiscTweaks")]
-
-		// Town NPC Tweaks
-		//[Header("TownNpcTweaks")]
-	}
-
-	[SeparatePage]
-	public class AAClassicTweaks
-	{
-		// Accessory Tweaks
-		//[Header("AccTweaks")]
-
-		// Block and Biome Tweaks
-		//[Header("BlockBiomeTweaks")]
-
-		// Boss and Event Tweaks
-		[Header("BossTweaks")]
-
-		[DefaultValue(false)]
-		public bool YamataDisablesSI { get; set; }
-
-		// Enemy Tweaks
-		//[Header("EnemyTweaks")]
-
-		// Gameplay Tweaks
-		//[Header("GameplayTweaks")]
-
-		// General Item Tweaks
-		//[Header("ItemTweaks")]
-
-		// Misc. Tweaks
-		//[Header("MiscTweaks")]
-
-		// Town NPC Tweaks
-		//[Header("TownNpcTweaks")]
 	}
 }

@@ -7,10 +7,10 @@ using Terraria.ModLoader;
 
 namespace Terratweaks.Calamitweaks
 {
-	[JITWhenModsEnabled("CalamityMod", "NoxusBoss")]
+	[JITWhenModsEnabled("NoxusBoss")]
 	public class WrathTweaks : ModSystem
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityMod") && ModLoader.HasMod("NoxusBoss");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("NoxusBoss");
 
 		private static readonly MethodInfo _isRiftEclipseSceneActive = typeof(RiftEclipseScene).GetMethod("IsSceneEffectActive", BindingFlags.Instance | BindingFlags.Public);
 
@@ -21,7 +21,7 @@ namespace Terratweaks.Calamitweaks
 
 		private bool DisableRiftMusic(Func<RiftEclipseScene, Player, bool> orig, RiftEclipseScene self, Player player)
 		{
-			if (Terratweaks.Calamitweaks.NoSilentRift)
+			if (Terratweaks.Solytweaks.NoSilentRift)
 			{
 				return false; // Should prevent rift music from playing
 			}
@@ -37,7 +37,7 @@ namespace Terratweaks.Calamitweaks
 				.AddIngredient(ModContent.Find<ModItem>("NoxusBoss", "RiftEclipseBlizzardMusicBox").Type)
 				.AddIngredient(ModContent.Find<ModItem>("NoxusBoss", "RiftEclipseFogMusicBox").Type)
 				.AddTile(TileID.TinkerersWorkbench)
-				.AddCondition(new Condition("Mods.Terratweaks.Conditions.RiftEclipseConfigActive", () => Terratweaks.Calamitweaks.NoSilentRift))
+				.AddCondition(new Condition("Mods.Terratweaks.Conditions.RiftEclipseConfigActive", () => Terratweaks.Solytweaks.NoSilentRift))
 				.Register();
 		}
 	}

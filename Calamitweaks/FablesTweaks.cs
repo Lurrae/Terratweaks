@@ -12,7 +12,7 @@ namespace Terratweaks.Calamitweaks
 		public override void SetStaticDefaults()
 		{
 			// Reduce banner kill counts for some enemies
-			if (Terratweaks.Calamitweaks.EzFablesBanners)
+			if (Terratweaks.Calamitweaks_Fables.EzFablesBanners)
 			{
 				// Currently, the only enemy rare enough to warrant a reduced kill count is the Geode Crawler
 				// It's not too rare, but it is rare enough that requiring 50 kills is a bit excessive

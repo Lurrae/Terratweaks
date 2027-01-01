@@ -75,6 +75,8 @@ Mods: {
 					MiscTweaks: Misc. Tweaks
 					JokeTweaks: Joke Tweaks
 					BuffTweaks: Buff Tweaks
+					Crafting: Crafting Recipes
+					Shimmer: Shimmer Transmutations
 				}
 
 				craftableUncraftables: {
@@ -1091,14 +1093,7 @@ Mods: {
 						This affects the Enchanted Sword, Cursed Hammer, Crimson Axe, and Rock Golem
 						'''
 				}
-			}
-
-			CraftableUncraftables: {
-				Headers: {
-					Crafting: Crafting Recipes
-					Shimmer: Shimmer Transmutations
-				}
-
+				
 				ConvertibleMushrooms: {
 					Label: "[i:VileMushroom] [i:ViciousMushroom] [i:Mushroom] Convertible Mushrooms"
 					Tooltip: Enables recipes to turn mushrooms into Vile/Vicious ones using 5 of the corresponding powder, or purify evil mushrooms with 5 {$ItemName.PurificationPowder}
@@ -1274,8 +1269,6 @@ Mods: {
 						Modded enemy drops are not currently supported, but manual support is possible via content sets!
 						'''
 				}
-
-				Tooltip: ""
 			}
 
 			DummySetting: {
@@ -1567,6 +1560,9 @@ Mods: {
 			}
 
 			CalTweaks: {
+				DisplayName: "[i:CalamityModMusic/CalamityTitleMusicBox] Calamitweaks"
+				Tooltip: ""
+
 				Headers: {
 					AccTweaks: Accessory Tweaks
 					BlockBiomeTweaks: Block and Biome Tweaks
@@ -1582,7 +1578,7 @@ Mods: {
 				}
 
 				AsgardsValorBuff: {
-					Label: "[i:AnkhShield] Ornate Shield & Asgard's Valor Nerf Reversion"
+					Label: "[i:CalamityMod/AsgardsValor] [i:CalamityMod/OrnateShield] Ornate Shield & Asgard's Valor Nerf Reversion"
 					Tooltip:
 						'''
 						Re-adds the Ankh Shield to the recipe of Asgard's Valor
@@ -1593,7 +1589,7 @@ Mods: {
 				}
 
 				AquaticEmblemBuff: {
-					Label: "[i:ShrimpyTruffle] Aquatic Emblem Works While Mounted"
+					Label: "[i:CalamityMod/AquaticEmblem] Aquatic Emblem Works While Mounted"
 					Tooltip: Fixes the Aquatic Emblem setting its defense boost to 0 when riding a mount, even if you're in water
 				}
 
@@ -1608,12 +1604,12 @@ Mods: {
 				}
 
 				CraftableHostileTurrets: {
-					Label: "[i:BottomlessShimmerBucket] Obtainable Hostile Turrets"
+					Label: "[i:CalamityMod/HostileFireTurret] Obtainable Hostile Turrets"
 					Tooltip: Makes the normally-unobtainable Hostile Turrets obtainable by throwing the normal Turrets into Shimmer
 				}
 
 				DeificAmuletBuff: {
-					Label: "[i:StarVeil] Deific Amulet Inherits Charm of Myths"
+					Label: "[i:CalamityMod/DeificAmulet] [i:CharmofMyths] Deific Amulet Inherits Charm of Myths"
 					Tooltip:
 						'''
 						Reverts the Deific Amulet recipe change from the Bountiful Harvest update
@@ -1623,7 +1619,7 @@ Mods: {
 				}
 
 				DRBuffs: {
-					Label: "[i:WormScarf] Increased Damage Reduction"
+					Label: "[i:CalamityMod/BloodyWormScarf] Increased Damage Reduction"
 					Tooltip:
 						'''
 						Increases the damage reduction values provided by the following accessories:
@@ -1635,7 +1631,7 @@ Mods: {
 				}
 
 				DryadSellsSeeds: {
-					Label: "[i:AshGrassSeeds] Dryad Sells Calamity Biome Seeds"
+					Label: "[i:CalamityMod/AstralGrassSeeds] Dryad Sells Calamity Biome Seeds"
 					Tooltip: Adds the Astral Grass and Cinder Blossom Seeds to the Dryad's shop while she is in the respective biomes
 				}
 
@@ -1658,7 +1654,7 @@ Mods: {
 				}
 
 				EzCalBanners: {
-					Label: "[i:PinkyBanner] Reduced Banner Kill Counts"
+					Label: "[i:CalamityMod/FearlessGoldfishWarriorBanner] Reduced Banner Kill Counts"
 					Tooltip:
 						'''
 						Lowers the kill counts of several Calamity enemy banners to values matching vanilla enemies
@@ -1676,7 +1672,7 @@ Mods: {
 				}
 
 				NoDefenseDamage: {
-					Label: "[i:ArmorPolish] No Defense Damage"
+					Label: "[i:CalamityMod/AnechoicPlating] No Defense Damage"
 					Tooltip: Disables enemies/bosses and projectiles applying defense damage, effectively removing it as a mechanic outright
 				}
 
@@ -1705,7 +1701,7 @@ Mods: {
 				}
 
 				OnionMasterMode: {
-					Label: "[i:DemonHeart] Celestial Onion in Master Mode"
+					Label: "[i:CalamityMod/CelestialOnion] Celestial Onion in Master Mode"
 					Tooltip:
 						'''
 						Allows the Celestial Onion to be obtained and used in Master Mode, where it provides an additional eighth accessory slot on top of Master's seventh slot
@@ -1714,7 +1710,7 @@ Mods: {
 				}
 
 				RadiantInsigniaUpgradesFromAscendant: {
-					Label: "[i:EmpressFlightBooster] Upgrade Ascendant Insignia into Radiant Insignia"
+					Label: "[i:CalamityMod/AscendantInsignia] Upgrade Ascendant Insignia into Radiant Insignia"
 					Tooltip:
 						'''
 						If this is enabled alongside the Soaring Insignia rework, the Ascendant Insignia is upgraded into the Radiant Insignia instead of the Soaring Insignia
@@ -1765,7 +1761,7 @@ Mods: {
 				}
 
 				SummonerAccBuffs: {
-					Label: "[i:PygmyNecklace] More Minion Slots"
+					Label: "[i:CalamityMod/StarTaintedGenerator] More Minion Slots"
 					Tooltip: Increases the number of minion slots provided by the Star-Tainted Generator and Nucleogenesis to equal the number of combined slots provided by their components
 				}
 
@@ -1784,27 +1780,8 @@ Mods: {
 					Tooltip: Removes the mechanic where daytime Empress of Light and nighttime Providence gain DR to prevent you blitzing the fights
 				}
 
-				NoSilentRift: {
-					Label: "[i:MusicBox] No Silent Rift"
-					Tooltip:
-						'''
-						Disables the ambience of the Rift Eclipse outside of the rain/blizzard and fog events, allowing regular biome music to continue playing
-						Also enables crafting the Rift Eclipse music box with the Blizzard and Fog music boxes so that this music box is still obtainable with the config active
-						Does nothing if Wrath of the Gods is not enabled
-						'''
-				}
-
-				EzFablesBanners: {
-					Label: "[i:PinkyBanner] Reduced Fables Banner Kill Counts"
-					Tooltip:
-						'''
-						Reduces the kill count of the Geode Crawler's banner from Calamity Fables from 50 to 25
-						This config option does nothing without Calamity Fables, but can be used without base Calamity!
-						'''
-				}
-
 				ConsumableCalBossSummons: {
-					Label: "[i:SuspiciousLookingEye] Consumable Calamity Boss Summons"
+					Label: "[i:CalamityMod/EyeofDesolation] Consumable Calamity Boss Summons"
 					Tooltip:
 						'''
 						Reverts the changes Calamity makes to vanilla boss summons and updates most Calamity boss summons for parity;
@@ -1816,17 +1793,8 @@ Mods: {
 				}
 
 				EarlyGrandGelatin: {
-					Label: "[i:SoulofLight] [i:SoulofNight] Early Grand Gelatin"
+					Label: "[i:CalamityMod/GrandGelatin] Early Grand Gelatin"
 					Tooltip: Replaces the Souls of Light/Night in the Grand Gelatin recipe with Purified Gel, making it obtainable post-Slime God instead of Hardmode-only
-				}
-
-				AllowGamerChairInInfernumScal: {
-					Label: "[i:CosmicCarKey] Allow Exo Box in Infernum SCal Fight"
-					Tooltip:
-						'''
-						Disables the restriction Infernum applies to the Exo Box that makes it unusable against Supreme Witch, Calamitas
-						Does nothing if the Infernum Mode mod is not enabled, and of course since the restriction is only within Infernum Mode, it doesn't affect the SCal fight in lower difficulties
-						'''
 				}
 
 				NoLifestealCooldown: {
@@ -1835,7 +1803,7 @@ Mods: {
 				}
 
 				EnragedProvDropsSoulCrystal: {
-					Label: "[i:CrystalShard] Enraged Providence Drops Profaned Soul Crystal"
+					Label: "[i:CalamityMod/ProfanedSoulCrystal] Enraged Providence Drops Profaned Soul Crystal"
 					Tooltip:
 						'''
 						Allows Providence to drop the Profaned Soul Crystal under certain conditions:
@@ -1844,11 +1812,12 @@ Mods: {
 						Defeat with Profaned Soul Artifact - Player must have Profaned Soul Artifact equipped or in their inventory/void bag to get PSC from enraged Providence
 						'''
 				}
-
-				Tooltip: ""
 			}
 
 			ThorTweaks: {
+				DisplayName: "[i:ThoriumMod/ThoriumBar] Thoritweaks"
+				Tooltip: ""
+
 				Headers: {
 					AccTweaks: Accessory Tweaks
 					BlockBiomeTweaks: Block and Biome Tweaks
@@ -1870,7 +1839,7 @@ Mods: {
 				}
 
 				BombableADBlocks: {
-					Label: "[i:Bomb] Bombable Aquatic Depths"
+					Label: "[i:Bomb] [i:ThoriumMod/MarineBlock] Bombable Aquatic Depths"
 					Tooltip: Enables blocks in the Aquatic Depths, such as Marine Blocks and Aquaite Ore, to be destroyed with explosives after defeating both Queen Jellyfish and any evil boss instead of requiring that you enter Hardmode
 				}
 
@@ -1891,11 +1860,12 @@ Mods: {
 						If playing with both Calamity and Thorium, both Zenith recipe tweaks options can be enabled in tandem to use swords from both mods!
 						'''
 				}
-
-				Tooltip: ""
 			}
 
 			AlchTweaks: {
+				DisplayName: "[i:AlchemistNPCLite/AlchemistCharmTier4] Alchemitweaks"
+				Tooltip: ""
+
 				Headers: {
 					AccTweaks: Accessory Tweaks
 					BlockBiomeTweaks: Block and Biome Tweaks
@@ -1908,7 +1878,7 @@ Mods: {
 				}
 
 				AntiCheese: {
-					Label: "[i:EngineeringHelmet] [i:GoldCoin] Architect Infinite Money Fix"
+					Label: "[i:AlchemistNPCLite/ArchitectHorcrux] Architect Infinite Money Fix"
 					Tooltip:
 						'''
 						Increases the shop price of all furniture items sold by the Architect to their vanilla sell values
@@ -1917,18 +1887,19 @@ Mods: {
 				}
 
 				DisableCustomPotions: {
-					Label: "[i:AlchemyTable] Disable Custom Potions"
+					Label: "[i:AlchemistNPCLite/NinjaPotion] Disable Custom Potions"
 					Tooltip:
 						'''
 						Removes the crafting recipes for all potions from the Alchemist NPC Lite mod, and removes the potions from the Brewer's shop
 						These potions are generally considered to be very overpowered, as most of them essentially give extra accessory slots due to providing accessories' effects for free
 						'''
 				}
-
-				Tooltip: ""
 			}
 
 			EmodeTweaks: {
+				DisplayName: "[i:FargowiltasSouls/EternalEnergy] Eternitweaks"
+				Tooltip: ""
+
 				Headers: {
 					AccTweaks: Accessory Tweaks
 					BlockBiomeTweaks: Block and Biome Tweaks
@@ -1939,8 +1910,6 @@ Mods: {
 					MiscTweaks: Misc. Tweaks
 					TownNpcTweaks: Town NPC Tweaks
 				}
-
-				Tooltip: ""
 
 				EmodeLightningBuff: {
 					Label: "[i:MusicBoxStorm] Storm Lightning Hazard Buff"
@@ -1954,6 +1923,9 @@ Mods: {
 			}
 
 			SpookyTweaks: {
+				DisplayName: "[i:Spooky/RaveyardOrangeBox] Spookitweaks"
+				Tooltip: ""
+
 				Headers: {
 					AccTweaks: Accessory Tweaks
 					BlockBiomeTweaks: Block and Biome Tweaks
@@ -1965,10 +1937,8 @@ Mods: {
 					TownNpcTweaks: Town NPC Tweaks
 				}
 
-				Tooltip: ""
-
 				BetterWateringGourd: {
-					Label: "[i:StaffofRegrowth] Better Watering Gourd"
+					Label: "[i:Spooky/FallWaterGourd] Better Watering Gourd"
 					Tooltip:
 						'''
 						Allows configuration of the odds of receiving an extra bloom and seed from the Watering Gourd's buff
@@ -1978,6 +1948,9 @@ Mods: {
 			}
 
 			AAClassicTweaks: {
+				DisplayName: "[i:AAModClassic/AncientCoin] Ancientweaks (Classic)"
+				Tooltip: ""
+
 				Headers: {
 					AccTweaks: Accessory Tweaks
 					BlockBiomeTweaks: Block and Biome Tweaks
@@ -1989,14 +1962,83 @@ Mods: {
 					TownNpcTweaks: Town NPC Tweaks
 				}
 
-				Tooltip: ""
-
 				YamataDisablesSI: {
-					Label: "[i:EmpressFlightBooster] Yamata Disables Soaring Insignia"
+					Label: "[i:AAModClassic/YamataBox] [i:EmpressFlightBooster] Yamata Disables Soaring Insignia"
 					Tooltip:
 						'''
 						Makes the Abyssal Gravity and True Abyssal Gravity debuffs inflicted by Yamata disable the infinite flight from Soaring Insignia, replacing it with a simple +25% flight time instead so it isn't wasting an accessory slot
 						Also affects the Radiant Insignia if that config option is enabled!
+						'''
+				}
+			}
+
+			FablesTweaks: {
+				DisplayName: "[i:CalamityFables/SirNautilusBossMask] Calamitweaks (Fables)"
+				Tooltip: ""
+
+				Headers: {
+					AccTweaks: Accessory Tweaks
+					BlockBiomeTweaks: Block and Biome Tweaks
+					BossTweaks: Boss and Event Tweaks
+					EnemyTweaks: Enemy Tweaks
+					GameplayTweaks: Gameplay Tweaks
+					ItemTweaks: General Item Tweaks
+					MiscTweaks: Misc. Tweaks
+					TownNpcTweaks: Town NPC Tweaks
+				}
+
+				EzFablesBanners: {
+					Label: "[i:CalamityFables/GeodeCrawlerBannerItem] Reduced Fables Banner Kill Counts"
+					Tooltip: Reduces the kill count of the Geode Crawler's banner from 50 to 25
+				}
+			}
+
+			WotGTweaks: {
+				DisplayName: "[i:NoxusBoss/CinnamonRollyn] Solytweaks"
+				Tooltip: ""
+
+				Headers: {
+					AccTweaks: Accessory Tweaks
+					BlockBiomeTweaks: Block and Biome Tweaks
+					BossTweaks: Boss and Event Tweaks
+					EnemyTweaks: Enemy Tweaks
+					GameplayTweaks: Gameplay Tweaks
+					ItemTweaks: General Item Tweaks
+					MiscTweaks: Misc. Tweaks
+					TownNpcTweaks: Town NPC Tweaks
+				}
+
+				NoSilentRift: {
+					Label: "[i:NoxusBoss/RiftEclipseMusicBox] No Silent Rift"
+					Tooltip:
+						'''
+						Disables the ambience of the Rift Eclipse outside of the rain/blizzard and fog events, allowing regular biome music to continue playing
+						Also enables crafting the Rift Eclipse music box with the Blizzard and Fog music boxes so that this music box is still obtainable with the config active
+						'''
+				}
+			}
+
+			InfernumTweaks: {
+				DisplayName: "[i:InfernumMode/DemonicChaliceOfInfernum] Infernatweaks"
+				Tooltip: ""
+
+				Headers: {
+					AccTweaks: Accessory Tweaks
+					BlockBiomeTweaks: Block and Biome Tweaks
+					BossTweaks: Boss and Event Tweaks
+					EnemyTweaks: Enemy Tweaks
+					GameplayTweaks: Gameplay Tweaks
+					ItemTweaks: General Item Tweaks
+					MiscTweaks: Misc. Tweaks
+					TownNpcTweaks: Town NPC Tweaks
+				}
+
+				AllowGamerChairInInfernumScal: {
+					Label: "[i:CalamityMod/ExoThrone] Allow Exo Box in Infernum SCal Fight"
+					Tooltip:
+						'''
+						Disables the restriction Infernum applies to the Exo Box that makes it unusable against Supreme Witch, Calamitas
+						Has no effect outside of Infernum Mode, since Exo Box isn't disabled in any other difficulty
 						'''
 				}
 			}

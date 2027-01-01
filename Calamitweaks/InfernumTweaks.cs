@@ -6,10 +6,10 @@ using Terraria.ModLoader;
 
 namespace Terratweaks.Calamitweaks
 {
-	[JITWhenModsEnabled("CalamityMod", "InfernumMode")]
+	[JITWhenModsEnabled("InfernumMode")]
 	public class InfernumTweaks : ModSystem
 	{
-		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("CalamityMod") && ModLoader.HasMod("InfernumMode");
+		public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("InfernumMode");
 
 		private static readonly MethodInfo _scalPreAi = typeof(SupremeCalamitasBehaviorOverride).GetMethod("PreAI", BindingFlags.Instance | BindingFlags.Public);
 
@@ -23,7 +23,7 @@ namespace Terratweaks.Calamitweaks
 
 		private void PreventForcedDismount(On_Mount.orig_Dismount orig, Mount self, Player mountedPlayer)
 		{
-			if (Terratweaks.Calamitweaks.AllowGamerChairInInfernumScal && shouldPreventDismount)
+			if (Terratweaks.Infernatweaks.AllowGamerChairInInfernumScal && shouldPreventDismount)
 				return;
 
 			orig(self, mountedPlayer);

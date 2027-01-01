@@ -460,7 +460,7 @@ namespace Terratweaks.NPCs
 
 						if (ModLoader.TryGetMod("CalamityMod", out Mod cal) && cal.TryFind("AscendantInsignia", out ModItem aInsig))
 						{
-							if (Terratweaks.Config.calamitweaks.RadiantInsigniaUpgradesFromAscendant)
+							if (Terratweaks.Calamitweaks.RadiantInsigniaUpgradesFromAscendant)
 							{
 								aInsigType = aInsig.Type;
 								insignia = plr.inventory.FirstOrDefault(i => i.type == aInsigType);
@@ -478,7 +478,7 @@ namespace Terratweaks.NPCs
 						{
 							insignia = plr.armor.FirstOrDefault(i => i.type == ItemID.EmpressFlightBooster);
 
-							if (ModLoader.HasMod("CalamityMod") && Terratweaks.Config.calamitweaks.RadiantInsigniaUpgradesFromAscendant && aInsigType > -1)
+							if (ModLoader.HasMod("CalamityMod") && Terratweaks.Calamitweaks.RadiantInsigniaUpgradesFromAscendant && aInsigType > -1)
 							{
 								insignia = plr.armor.FirstOrDefault(i => i.type == aInsigType);
 							}

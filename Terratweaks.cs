@@ -20,6 +20,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
+using Terratweaks.Config;
 using Terratweaks.Items;
 using Terratweaks.NPCs;
 using Terratweaks.Projectiles;
@@ -181,12 +182,15 @@ namespace Terratweaks
 
 		public static TerratweaksConfig Config => ModContent.GetInstance<TerratweaksConfig>();
 		public static TerratweaksConfig_Client ClientConfig => ModContent.GetInstance<TerratweaksConfig_Client>();
-		public static AlchTweaks Alchemitweaks => Config.alchemitweaks;
-		public static CalTweaks Calamitweaks => Config.calamitweaks;
-		public static EmodeTweaks Eternitweaks => Config.eternitweaks;
-		public static ThorTweaks Thoritweaks => Config.thoritweaks;
-		public static SpookyTweaks Spookitweaks => Config.spookitweaks;
-		public static AAClassicTweaks Ancientweaks_Classic => Config.ancientweaks_classic;
+		public static AlchTweaks Alchemitweaks => ModContent.GetInstance<AlchTweaks>();
+		public static AAClassicTweaks Ancientweaks_Classic => ModContent.GetInstance<AAClassicTweaks>();
+		public static CalTweaks Calamitweaks => ModContent.GetInstance<CalTweaks>();
+		public static FablesTweaks Calamitweaks_Fables => ModContent.GetInstance<FablesTweaks>();
+		public static EmodeTweaks Eternitweaks => ModContent.GetInstance<EmodeTweaks>();
+		public static InfernumTweaks Infernatweaks => ModContent.GetInstance<InfernumTweaks>();
+		public static WotGTweaks Solytweaks => ModContent.GetInstance<WotGTweaks>();
+		public static SpookyTweaks Spookitweaks => ModContent.GetInstance<SpookyTweaks>();
+		public static ThorTweaks Thoritweaks => ModContent.GetInstance<ThorTweaks>();
 
 		public override void Load()
 		{
@@ -376,6 +380,7 @@ namespace Terratweaks
 								.Replace("clientconfig", "client")
 								.Replace("caltweaks", "calamitweaks")
 								.Replace("calamityfables", "calfables")
+								.Replace("solitweaks", "solytweaks")
 								.Replace("wrathofthegods", "wotg")
 								.Replace("wotgtweaks", "wotg")
 								.Replace("thortweaks", "thoritweaks")
@@ -569,13 +574,16 @@ namespace Terratweaks
 								"calamitweaks_revertpickspeedbuffs" or "pickspeedcalreversion" => Calamitweaks.RevertPickSpeedBuffs,
 								"calamitweaks_summoneraccbuffs" or "calsummoneraccbuffs" => Calamitweaks.SummonerAccBuffs,
 								"calamitweaks_zenithrecipeoverhaul" or "calzenithrecipeoverhaul" or "calamitweaks_zenithrecipe" or "calzenithrecipe" => Calamitweaks.ZenithRecipeOverhaul,
-								"calamitweaks_wotg_nosilentrift" or "wotg_nosilentrift" or "calamitweaks_nosilentrift" or "nosilentrift" => Calamitweaks.NoSilentRift,
-								"calamitweaks_fables_ezbanners" or "calamitweaks_fables_ezfablesbanners" or "fables_ezbanners" or "fables_ezfablesbanners" or "ezfablesbanners" => Calamitweaks.EzFablesBanners,
 								"calamitweaks_consumablebosssummons" or "consumablecalbosssummons" => Calamitweaks.ConsumableCalBossSummons,
 								"calamitweaks_earlygrandgelatin" or "earlygrandgelatin" => Calamitweaks.EarlyGrandGelatin,
-								"calamitweaks_allowgamerchairininfernumscal" or "allowgamerchairininfernumscal" => Calamitweaks.AllowGamerChairInInfernumScal,
 								"calamitweaks_nolifestealcooldown" or "nocallifestealcooldown" => Calamitweaks.NoLifestealCooldown,
 								//"calamitweaks_enragedprovdropssoulcrystal" or "enragedprovdropssoulcrystal" => Calamitweaks.EnragedProvDropsSoulCrystal,
+								
+								"solytweaks_nosilentrift" or "wotg_nosilentrift" or "nosilentrift" => Solytweaks.NoSilentRift,
+								
+								"calamitweaks_fables_ezbanners" or "calamitweaks_fables_ezfablesbanners" or "fables_ezbanners" or "fables_ezfablesbanners" or "ezfablesbanners" => Calamitweaks_Fables.EzFablesBanners,
+								
+								"infernatweaks_allowgamerchairininfernumscal" or "infernatweaks_allowgamerchairinscal" or "allowgamerchairininfernumscal" => Infernatweaks.AllowGamerChairInInfernumScal,
 
 								"thoritweaks_bombableadblocks" or "bombableadblocks" => Thoritweaks.BombableADBlocks,
 								"thoritweaks_combinedstationsupport" or "thorcombinedstationsupport" => Thoritweaks.CombinedStationSupport,
