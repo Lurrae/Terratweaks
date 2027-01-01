@@ -25,6 +25,8 @@ Mods: {
 			# Custom tooltips
 			V: "{0} velocity"
 			C: Crits {0} times every 100 hits
+			C1: Crits every hit
+			C2: Crits every {0} hits
 		}
 
 		CommonItemTooltip: {
@@ -1405,6 +1407,25 @@ Mods: {
 
 				On: {
 					Label: Hardmode
+					Tooltip: ""
+				}
+			}
+
+			NoRandomCritSetting: {
+				Tooltip: ""
+
+				Off: {
+					Label: Vanilla Behavior
+					Tooltip: ""
+				}
+
+				EveryXHits: {
+					Label: Show as 'every X hits'
+					Tooltip: ""
+				}
+
+				EveryHundredHits: {
+					Label: Show as 'X times every 100 hits'
 					Tooltip: ""
 				}
 			}

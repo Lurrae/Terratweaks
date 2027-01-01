@@ -856,7 +856,7 @@ namespace Terratweaks
 		{
 			// Nullify defense on crits, if the corresponding config option is enabled
 			// Don't apply this change with "Consistent Critical Hits", as that config handles armor piercing itself
-			if (Config.CritsBypassDefense && !ClientConfig.NoRandomCrit && crit)
+			if (Config.CritsBypassDefense && ClientConfig.NoRandomCrit == NoRandomCritSetting.Off && crit)
 			{
 				self.DefenseEffectiveness *= 0f;
 			}

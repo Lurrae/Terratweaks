@@ -15,7 +15,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terratweaks.Buffs;
 using Terratweaks.Tiles;
-using static AAModClassic._Content.Stars._PostMoonlord.Items._BossEquinoxWorms.BossStandard.EquinoxWormsTreasureBag;
 using static Terraria.ModLoader.ModContent;
 
 namespace Terratweaks.Items
@@ -238,7 +237,7 @@ namespace Terratweaks.Items
 			if (Terratweaks.Config.NoDamageVariance == DamageVarianceSetting.Limited)
 				modifiers.DamageVariationScale *= 0;
 
-			if (Terratweaks.ClientConfig.NoRandomCrit)
+			if (Terratweaks.ClientConfig.NoRandomCrit != NoRandomCritSetting.Off)
 			{
 				hitsDone += player.GetWeaponCrit(item);
 
@@ -393,10 +392,33 @@ namespace Terratweaks.Items
 				}
 			}
 
-			if (Terratweaks.ClientConfig.NoRandomCrit)
+			if (Terratweaks.ClientConfig.NoRandomCrit != NoRandomCritSetting.Off)
 			{
-				foreach (TooltipLine tooltip in tooltips.Where(t => t.Mod == "Terraria" && t.Name == "CritChance"))
-					tooltip.Text = Language.GetTextValue("Mods.Terratweaks.LegacyTooltip.C", Main.LocalPlayer.GetWeaponCrit(item));
+				switch (Terratweaks.ClientConfig.NoRandomCrit)
+				{
+					case NoRandomCritSetting.EveryXHits:
+						string newCritText = "";
+						if (Main.LocalPlayer.GetWeaponCrit(item) >= 100) // 100% crit chance or above guarantees a crit every hit, which has a unique variation of the tooltip line
+							newCritText = Language.GetTextValue("Mods.Terratweaks.LegacyTooltip.C1");
+						else
+						{
+							int critRate = (int)Math.Ceiling(100f / Main.LocalPlayer.GetWeaponCrit(item));
+							newCritText = Language.GetTextValue("Mods.Terratweaks.LegacyTooltip.C2", critRate);
+						}
+
+						if (newCritText != "")
+						{
+							foreach (TooltipLine tooltip in tooltips.Where(t => t.Mod == "Terraria" && t.Name == "CritChance"))
+								tooltip.Text = newCritText;
+						}
+						break;
+					case NoRandomCritSetting.EveryHundredHits:
+						foreach (TooltipLine tooltip in tooltips.Where(t => t.Mod == "Terraria" && t.Name == "CritChance"))
+							tooltip.Text = Language.GetTextValue("Mods.Terratweaks.LegacyTooltip.C", Main.LocalPlayer.GetWeaponCrit(item));
+						break;
+				}
+
+				
 			}
 
 			if (Terratweaks.Config.SIRework && !ModLoader.HasMod("CalamityMod"))

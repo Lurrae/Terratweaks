@@ -56,4 +56,11 @@ namespace Terratweaks
 		Limited,
 		On
 	}
+
+	public enum NoRandomCritSetting
+	{
+		Off,
+		EveryXHits,
+		EveryHundredHits
+	}
 }

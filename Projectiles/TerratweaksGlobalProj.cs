@@ -306,7 +306,7 @@ namespace Terratweaks.Projectiles
 
 			// Disable random crits, and allow them to ignore defense if that config option is active
 			// TODO: Verify this works as expected in multiplayer; checking a client-side option and then a server-side option may not be safe
-			if (Terratweaks.ClientConfig.NoRandomCrit && sourceItem != null && sourceItem.TryGetGlobalItem(out TooltipChanges globalItem))
+			if (Terratweaks.ClientConfig.NoRandomCrit != NoRandomCritSetting.Off && sourceItem != null && sourceItem.TryGetGlobalItem(out TooltipChanges globalItem))
 			{
 				globalItem.hitsDone += projectile.CritChance;
 

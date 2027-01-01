@@ -39,8 +39,8 @@ namespace Terratweaks.Config
 		// Misc. Tweaks
 		[Header("MiscTweaks")]
 
-		[DefaultValue(true)]
-		public bool NoRandomCrit { get; set; }
+		[DefaultValue(NoRandomCritSetting.Off)]
+		public NoRandomCritSetting NoRandomCrit { get; set; }
 
 		// Tooltip Tweaks
 		[Header("TooltipTweaks")]
