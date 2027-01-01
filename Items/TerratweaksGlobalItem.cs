@@ -835,10 +835,32 @@ namespace Terratweaks.Items
 	{
 		public override bool InstancePerEntity => true;
 
-		private static readonly List<int> pyramidAccs = new() { ItemID.SandstorminaBottle, ItemID.FlyingCarpet };
-
 		public override void ModifyItemLoot(Item item, ItemLoot itemLoot)
 		{
+			// With the "Crafting Stations in Crates" config option enabled, several crates need new items added
+			if (Terratweaks.Config.CraftingStationsInCrates > 0)
+			{
+				switch (item.type)
+				{
+					case ItemID.WoodenCrate:
+					case ItemID.WoodenCrateHard:
+						itemLoot.Add(new CommonDrop(ItemID.LivingLoom, Terratweaks.Config.CraftingStationsInCrates));
+						break;
+					case ItemID.FrozenCrate:
+					case ItemID.FrozenCrateHard:
+						itemLoot.Add(new CommonDrop(ItemID.IceMachine, Terratweaks.Config.CraftingStationsInCrates));
+						break;
+					case ItemID.JungleFishingCrate:
+					case ItemID.JungleFishingCrateHard:
+						itemLoot.Add(new CommonDrop(ItemID.HoneyDispenser, Terratweaks.Config.CraftingStationsInCrates));
+						break;
+					case ItemID.FloatingIslandFishingCrate:
+					case ItemID.FloatingIslandFishingCrateHard:
+						itemLoot.Add(new CommonDrop(ItemID.SkyMill, Terratweaks.Config.CraftingStationsInCrates));
+						break;
+				}
+			}
+
 			// Update Oasis/Mirage Crate loot tables
 			if (Terratweaks.Config.OasisCrateBuff && (item.type == ItemID.OasisCrate || item.type == ItemID.OasisCrateHard))
 			{
@@ -1922,6 +1944,12 @@ namespace Terratweaks.Items
 					if (items != null && items.Count > 0)
 						AddShimmerTransmutation_Cycle(items);
 				}
+			}
+
+			if (enabledRecipes.ShimmerFishLoot)
+			{
+				ItemID.Sets.ShimmerTransformToItem[ItemID.TsunamiInABottle] = ItemID.CloudinaBottle;
+				ItemID.Sets.ShimmerTransformToItem[ItemID.SailfishBoots] = ItemID.HermesBoots;
 			}
 		}
 

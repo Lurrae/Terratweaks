@@ -501,9 +501,8 @@ Mods: {
 					Label: "[i:EmpressBlade] Terraprisma Drop Rate"
 					Tooltip:
 						'''
-						Sets a percentage chance for the Empress of Light to drop the Terraprisma at night, when she otherwise would not
-						If set to 0%, vanilla behavior is retained (EoL will only drop the Terraprisma if all damage was dealt during the day)
-						This config option will do nothing if the Calamity Mod is enabled and Calamitweaks > Revert Terraprisma Drop is not enabled
+						Sets a 1/X chance for the Empress of Light to drop the Terraprisma at night, when she otherwise would not
+						If set to 0, vanilla behavior is retained (EoL will only drop the Terraprisma if all damage was dealt during the day)
 						'''
 				}
 
@@ -514,14 +513,14 @@ Mods: {
 						Enables all town NPCs to sell the weapon they normally drop on death, provided they are happy enough to sell Pylons
 						The Princess will only sell the Resonance Scepter once Plantera has been defeated, to account for her being available early in certain secret seeds
 						Because the Tax Collector does not sell items, the Clothier will sell the Classy Cane if the Tax Collector is present and the Clothier is happy
-						Additionally, due to the amount of items in the Tavernkeep's shop normally, additional items do not appear even if there would be room for them
-						Instead, the Ale Tosser can be bought from the Demolitionist if the Tavernkeep is present and the Demolitionist is happy enough
+						Similarly, the Ale Tosser can be bought from the Demolitionist if the Tavernkeep is present and the Demolitionist is happy enough,
+						since adding it to the Tavernkeep's shop isn't an option due to how many items he sells normally
 						'''
 				}
 
 				UmbrellaHatRework: {
 					Label: "[i:UmbrellaHat] Umbrella Hat rework"
-					Tooltip: Reworks the Umbrella Hat vanity item into an accessory which grants fall damage immunity and lets you hold jump in midair to slow your descent
+					Tooltip: Reworks the Umbrella Hat vanity item into a helmet which grants fall damage immunity and lets you hold jump in midair to slow your descent
 				}
 
 				RoyalGel: {
@@ -1270,6 +1269,31 @@ Mods: {
 						- Armor: Rain armor, Snow armor
 						Modded enemy drops are not currently supported, but manual support is possible via content sets!
 						'''
+				}
+
+				ShimmerFishLoot: {
+					Label: "[i:TsunamiInABottle] [i:CloudinaBottle] Shimmer Fishing Loot to Normal Loot"
+					Tooltip:
+						'''
+						Enables one-way Shimmer transmutations to convert Tsunami in a Bottle and Sailfish Boots into their chest loot counterparts,
+						similar to the vanilla transmutation for Pufferfish Balloon -> Shiny Red Balloon
+						'''
+				}
+
+				CraftingStationsInCrates: {
+					Label: "[i:FrozenCrate] [i:IceMachine] Crafting Stations in Crates"
+					Tooltip:
+						'''
+						All crafting stations obtained from biome-specific chests can now be found in the biome's crates at a 1/X chance; set to 0 to disable this feature
+						Default chance is 1/20, the same as the chance to get a Hellforge from Obsidian Crates in 1.4.5
+						This includes the Ice Machine, Honey Dispenser, and Sky Mill, but does not include the Bone Welder since you can fish it up on its own
+						Also adds the Living Loom to Wooden Crates
+						'''
+				}
+
+				DryadAcceptsAnyBoss: {
+					Label: "[i:DryadCoverings] Dryad Accepts Any Boss"
+					Tooltip: Enables the Dryad to move in after any vanilla boss has been defeated, not just Eye, evil boss, or Skeletron
 				}
 			}
 

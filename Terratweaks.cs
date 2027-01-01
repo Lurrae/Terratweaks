@@ -225,6 +225,7 @@ namespace Terratweaks
 			On_Player.ApplyTouchDamage += SpikeDamageChanges;
 			On_TownRoomManager.SetRoom_int_Point += TeleportOnRehome;
 			On_Player.ChooseAmmo += GrabAmmoFromVoidBag;
+			On_Main.UpdateTime_SpawnTownNPCs += MoreLenientDryad;
 
 			IL_Main.UpdateTime_StartDay += DisableEventSpawns_Day;
 			IL_Main.UpdateTime_StartNight += DisableEventAndBossSpawns_Night;
@@ -514,25 +515,8 @@ namespace Terratweaks
 								"postgolembiomekeys" or "postgolembiomekeydropratebuff" => Config.PostGolemBiomeKeys,
 								"frostburnarrowrework" => Config.FrostburnArrowRework,
 								"chillenemies" or "chillworksonenemies" => Config.ChillEnemies,
-
-								"client_estimateddps" or "estimateddps" => ClientConfig.EstimatedDPS,
-								"client_grammarcorrections" or "grammarcorrections" => ClientConfig.GrammarCorrections,
-								"client_norandomcrit" or "norandomcrit" => ClientConfig.NoRandomCrit,
-								"client_permbufftips" or "permbufftips" => ClientConfig.PermBuffTips,
-								"client_statsintip" or "statsintip" => ClientConfig.StatsInTip,
-								"client_wingstatsintip" or "wingstatsintip" => ClientConfig.WingStatsInTip,
-								"client_noonedroplogo" or "noonedroplogo" => ClientConfig.NoOneDropLogo,
-								"client_overridespelunkerglow" or "overridespelunkerglow" => ClientConfig.OverrideSpelunkerGlow,
-								"client_treasureglowcolor" or "treasureglowcolor" => ClientConfig.TreasureGlowColor,
-								"client_overridedangerglow" or "overridedangerglow" => ClientConfig.OverrideDangerGlow,
-								"client_dangerglowcolor" or "dangerglowcolor" => ClientConfig.DangerGlowColor,
-								"client_overridehunterglow" or "overridehunterglow" => ClientConfig.OverrideHunterGlow,
-								"client_enemyglowcolor" or "enemyglowcolor" => ClientConfig.EnemyGlowColor,
-								"client_friendlyglowcolor" or "friendlyglowcolor" => ClientConfig.FriendlyGlowColor,
-								"client_hideitemmodifiedtips" or "hideitemmodifiedtips" => ClientConfig.HideItemModifiedTips,
-								"client_hidemilestonetips" or "hidemilestonetips" => ClientConfig.HideMilestoneTips,
-								"client_hammushtip" or "hammushtip" => ClientConfig.HammushTooltip,
-								"client_hidefavoritedtips" => ClientConfig.HideFavoritedTips,
+								"craftingstationsincrates" => Config.CraftingStationsInCrates,
+								"dryadacceptsanyboss" => Config.DryadAcceptsAnyBoss,
 
 								"craftableuncraftables_planterboxes" or "planterboxesrecipe" => Config.PlanterBoxes,
 								"craftableuncraftables_gemcritters" or "gemcrittersrecipe" => Config.GemCritters,
@@ -559,6 +543,27 @@ namespace Terratweaks
 								"craftableuncraftables_shimmerbiomemimicdrops" or "biomemimicdropsshimmer" => Config.ShimmerBiomeMimicDrops,
 								"craftableuncraftables_shimmerdesertshards" or "desertshardsshimmer" => Config.ShimmerDesertShards,
 								"craftableuncraftables_shimmerenemysets" or "enemysetsshimmer" => Config.ShimmerEnemySets,
+								"craftableuncraftables_shimmerfishloot" or "craftableuncraftables_shimmerfishingloot" or "craftableuncraftables_shimmerfishingloottonormalloot"
+								or "shimmerfishloot" or "shimmerfishingloot" or "shimmerfishingloottonormalloot" => Config.ShimmerFishLoot,
+
+								"client_estimateddps" or "estimateddps" => ClientConfig.EstimatedDPS,
+								"client_grammarcorrections" or "grammarcorrections" => ClientConfig.GrammarCorrections,
+								"client_norandomcrit" or "norandomcrit" => ClientConfig.NoRandomCrit,
+								"client_permbufftips" or "permbufftips" => ClientConfig.PermBuffTips,
+								"client_statsintip" or "statsintip" => ClientConfig.StatsInTip,
+								"client_wingstatsintip" or "wingstatsintip" => ClientConfig.WingStatsInTip,
+								"client_noonedroplogo" or "noonedroplogo" => ClientConfig.NoOneDropLogo,
+								"client_overridespelunkerglow" or "overridespelunkerglow" => ClientConfig.OverrideSpelunkerGlow,
+								"client_treasureglowcolor" or "treasureglowcolor" => ClientConfig.TreasureGlowColor,
+								"client_overridedangerglow" or "overridedangerglow" => ClientConfig.OverrideDangerGlow,
+								"client_dangerglowcolor" or "dangerglowcolor" => ClientConfig.DangerGlowColor,
+								"client_overridehunterglow" or "overridehunterglow" => ClientConfig.OverrideHunterGlow,
+								"client_enemyglowcolor" or "enemyglowcolor" => ClientConfig.EnemyGlowColor,
+								"client_friendlyglowcolor" or "friendlyglowcolor" => ClientConfig.FriendlyGlowColor,
+								"client_hideitemmodifiedtips" or "hideitemmodifiedtips" => ClientConfig.HideItemModifiedTips,
+								"client_hidemilestonetips" or "hidemilestonetips" => ClientConfig.HideMilestoneTips,
+								"client_hammushtip" or "hammushtip" => ClientConfig.HammushTooltip,
+								"client_hidefavoritedtips" => ClientConfig.HideFavoritedTips,
 
 								"calamitweaks_asgardsvalorbuff" or "asgardsvalorbuff" => Calamitweaks.AsgardsValorBuff,
 								"calamitweaks_craftablehostileturrets" or "craftableuncraftables_hostileturrets" or "hostileturretsrecipe" or "hostileturretsshimmer" => Calamitweaks.CraftableHostileTurrets,
@@ -1545,6 +1550,23 @@ namespace Terratweaks
 			}
 
 			return og;
+		}
+
+		private void MoreLenientDryad(On_Main.orig_UpdateTime_SpawnTownNPCs orig)
+		{
+			orig();
+
+			if (Config.DryadAcceptsAnyBoss && NPC.CountNPCS(NPCID.Dryad) == 0)
+			{
+				// When I say Dryad allows "any boss", I mean it
+				// (technically this is probably extremely overkill since at least a few of these bosses hard-require others, like Golem requiring Plantera, but still)
+				if (NPC.downedSlimeKing || NPC.downedDeerclops || NPC.downedQueenBee || Main.hardMode ||
+					NPC.downedQueenSlime || NPC.downedMechBossAny || NPC.downedPlantBoss ||
+					NPC.downedGolemBoss || NPC.downedAncientCultist || NPC.downedMoonlord)
+				{
+					Main.townNPCCanSpawn[NPCID.Dryad] = true;
+				}
+			}
 		}
 	}
 }

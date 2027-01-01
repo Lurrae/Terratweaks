@@ -107,6 +107,8 @@ namespace Terratweaks.Config
 		public float BossesLowerSpawnRates { get; set; }
 
 		[ReloadRequired]
+		[Slider]
+		[Range(0, 20)]
 		[DefaultValue(0)]
 		public int TerraprismaDropRate { get; set; }
 
@@ -341,6 +343,12 @@ namespace Terratweaks.Config
 		[DefaultValue(true)]
 		public bool CoinsBypassEncStone { get; set; }
 
+		[ReloadRequired]
+		[Slider]
+		[Range(0, 20)]
+		[DefaultValue(20)]
+		public int CraftingStationsInCrates { get; set; }
+
 		[DefaultValue(false)]
 		public bool CritsBypassDefense { get; set; }
 
@@ -514,6 +522,10 @@ namespace Terratweaks.Config
 
 		[ReloadRequired]
 		[DefaultValue(true)]
+		public bool ShimmerFishLoot { get; set; }
+
+		[ReloadRequired]
+		[DefaultValue(true)]
 		public bool Gravestones { get; set; }
 
 		[ReloadRequired]
@@ -538,6 +550,9 @@ namespace Terratweaks.Config
 		[ReloadRequired]
 		[DefaultValue(true)]
 		public bool SolutionsOnGFB { get; set; }
+
+		[DefaultValue(true)]
+		public bool DryadAcceptsAnyBoss { get; set; }
 
 		[DefaultValue(true)]
 		public bool DyeTraderShopExpansion { get; set; }

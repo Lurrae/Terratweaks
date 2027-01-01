@@ -53,8 +53,9 @@ namespace Terratweaks.Config
 		public bool IncreasedMaxStack { get; set; }
 
 		[ReloadRequired]
-		[DefaultValue(0)]
+		[Slider]
 		[Range(0, 20)]
+		[DefaultValue(0)]
 		public int RepeatableShadowDiamonds { get; set; }
 
 		// Misc. tweaks
