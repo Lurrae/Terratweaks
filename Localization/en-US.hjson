@@ -1093,7 +1093,7 @@ Mods: {
 						This affects the Enchanted Sword, Cursed Hammer, Crimson Axe, and Rock Golem
 						'''
 				}
-				
+
 				ConvertibleMushrooms: {
 					Label: "[i:VileMushroom] [i:ViciousMushroom] [i:Mushroom] Convertible Mushrooms"
 					Tooltip: Enables recipes to turn mushrooms into Vile/Vicious ones using 5 of the corresponding powder, or purify evil mushrooms with 5 {$ItemName.PurificationPowder}
@@ -1593,16 +1593,6 @@ Mods: {
 					Tooltip: Fixes the Aquatic Emblem setting its defense boost to 0 when riding a mount, even if you're in water
 				}
 
-				CombinedStationSupport: {
-					Label: "[i:WorkBench] Magic Storage Combined Station Support"
-					Tooltip:
-						'''
-						Adds Calamity crafting stations to the various tiers of combined stations from the Magic Storage mod
-						If Catalyst is enabled, also supports the Astral Transmogrifier!
-						Has no effect if Magic Storage is not enabled
-						'''
-				}
-
 				CraftableHostileTurrets: {
 					Label: "[i:CalamityMod/HostileFireTurret] Obtainable Hostile Turrets"
 					Tooltip: Makes the normally-unobtainable Hostile Turrets obtainable by throwing the normal Turrets into Shimmer
@@ -1843,15 +1833,6 @@ Mods: {
 					Tooltip: Enables blocks in the Aquatic Depths, such as Marine Blocks and Aquaite Ore, to be destroyed with explosives after defeating both Queen Jellyfish and any evil boss instead of requiring that you enter Hardmode
 				}
 
-				CombinedStationSupport: {
-					Label: "[i:WorkBench] Magic Storage Combined Station Support"
-					Tooltip:
-						'''
-						Adds Thorium crafting stations to the various tiers of combined stations from the Magic Storage mod
-						Has no effect if Magic Storage is not enabled
-						'''
-				}
-
 				ZenithRecipeOverhaul: {
 					Label: "[i:Zenith] Zenith Recipe Tweaks"
 					Tooltip:
@@ -2039,6 +2020,77 @@ Mods: {
 						'''
 						Disables the restriction Infernum applies to the Exo Box that makes it unusable against Supreme Witch, Calamitas
 						Has no effect outside of Infernum Mode, since Exo Box isn't disabled in any other difficulty
+						'''
+				}
+			}
+
+			StorageTweaks: {
+				DisplayName: "[i:MagicStorage/StorageHeart] Magitweaks"
+				Tooltip: ""
+
+				Headers: {
+					AccTweaks: Accessory Tweaks
+					BlockBiomeTweaks: Block and Biome Tweaks
+					BossTweaks: Boss and Event Tweaks
+					CombinedStationSupport: Combined Station Crossmod Compatibility
+					EnemyTweaks: Enemy Tweaks
+					GameplayTweaks: Gameplay Tweaks
+					ItemTweaks: General Item Tweaks
+					MiscTweaks: Misc. Tweaks
+					TownNpcTweaks: Town NPC Tweaks
+				}
+
+				CalamityCSS: {
+					Label: "[i:MagicStorage/CombinedStations4Item] Calamity Stations"
+					Tooltip:
+						'''
+						Adds Calamity crafting stations to Magic Storage's various tiers of combined stations
+						Has no effect if Calamity is not enabled
+						'''
+				}
+
+				CatalystCSS: {
+					Label: "[i:MagicStorage/CombinedStations4Item] Catalyst Stations"
+					Tooltip:
+						'''
+						Adds the Astral Transmogrifier to the Combined Stations Final Tier
+						Has no effect if Catalyst is not enabled
+						'''
+				}
+
+				ThoriumCSS: {
+					Label: "[i:MagicStorage/CombinedStations4Item] Thorium Stations"
+					Tooltip:
+						'''
+						Adds Thorium crafting stations to Magic Storage's various tiers of combined stations
+						Has no effect if Thorium is not enabled
+						'''
+				}
+
+				RepeatableShadowDiamonds: {
+					Label: "[i:MagicStorage/ShadowDiamond] Repeatable Shadow Diamonds"
+					Tooltip:
+						'''
+						Any boss that drops a Shadow Diamond will now have a 1/X chance to drop one if the conditions for the guaranteed drop fail,
+						such as if the boss has already been defeated; the X value in that chance is the value in this config
+						(so if this config is set to 1, one Shadow Diamond will be guaranteed on every non-first kill, if set to 2 it's a 1/2 chance, etc.)
+						Note that bosses which normally drop multiple Shadow Diamonds will still only drop one on subsequent kills, and the drop count is not affected by Expert Mode
+						Set to 0 for vanilla Shadow Diamond behavior
+						'''
+				}
+
+				IncreasedMaxStack: {
+					Label: "[i:MagicStorage/UpgradeDemonite] Increased Stack Size"
+					Tooltip: Fixes all Magic Storage items that stack only stacking up to 99 instead of 9999
+				}
+
+				ReducedResearchCounts: {
+					Label: "[i:MagicStorage/StorageUnitTiny] Reduced Research Counts"
+					Tooltip:
+						'''
+						Reduces all research amounts for Journey Mode;
+						most items now require 1 to research, consistent with vanilla furniture items
+						Shadow Diamonds require 3 to research so you still need to fight a few bosses to research them
 						'''
 				}
 			}

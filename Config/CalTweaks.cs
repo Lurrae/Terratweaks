@@ -89,10 +89,6 @@ namespace Terratweaks.Config
 		// Misc. tweaks
 		[Header("MiscTweaks")]
 
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool CombinedStationSupport { get; set; }
-
 		[DefaultValue(true)]
 		public bool NoLifestealCooldown { get; set; }
 

@@ -122,7 +122,7 @@ namespace Terratweaks
 			TerratweaksContentSets.ColdDebuff[ModContent.BuffType<TemporalSadness>()] = true;
 
 			// Re-run the shimmer population code so that the crossmod changes can apply
-			if (Terratweaks.Config.craftableUncraftables.ShimmerBossDrops)
+			if (Terratweaks.Config.ShimmerBossDrops)
 			{
 				foreach (List<int> items in TerratweaksContentSets.ShimmerableBossDrops)
 				{
@@ -200,7 +200,7 @@ namespace Terratweaks
 			TerratweaksContentSets.BiomeKeyConditions[ModContent.ItemType<AquaticDepthsBiomeKey>()] = (Player p) => p.InModBiome<DepthsBiome>();
 
 			// Re-run the shimmer population code so that the crossmod changes can apply
-			if (Terratweaks.Config.craftableUncraftables.ShimmerBossDrops)
+			if (Terratweaks.Config.ShimmerBossDrops)
 			{
 				foreach (List<int> items in TerratweaksContentSets.ShimmerableBossDrops)
 				{

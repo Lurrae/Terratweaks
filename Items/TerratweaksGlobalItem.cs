@@ -1827,7 +1827,7 @@ namespace Terratweaks.Items
 	{
 		public override void SetStaticDefaults()
 		{
-			var enabledRecipes = Terratweaks.Config.craftableUncraftables;
+			var enabledRecipes = Terratweaks.Config;
 
 			if (enabledRecipes.Moss)
 			{

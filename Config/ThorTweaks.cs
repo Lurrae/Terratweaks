@@ -37,11 +37,7 @@ namespace Terratweaks.Config
 		public bool ZenithRecipeOverhaul { get; set; }
 
 		// Misc. Tweaks
-		[Header("MiscTweaks")]
-
-		[ReloadRequired]
-		[DefaultValue(true)]
-		public bool CombinedStationSupport { get; set; }
+		//[Header("MiscTweaks")]
 
 		// Town NPC Tweaks
 		[Header("TownNpcTweaks")]

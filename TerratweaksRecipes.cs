@@ -68,7 +68,7 @@ namespace Terratweaks
 
 		public override void AddRecipes()
 		{
-			var enabledRecipes = Terratweaks.Config.craftableUncraftables;
+			var enabledRecipes = Terratweaks.Config;
 
 			if (enabledRecipes.EarlyEchoBlocks)
 			{

@@ -187,6 +187,7 @@ namespace Terratweaks
 		public static CalTweaks Calamitweaks => ModContent.GetInstance<CalTweaks>();
 		public static FablesTweaks Calamitweaks_Fables => ModContent.GetInstance<FablesTweaks>();
 		public static EmodeTweaks Eternitweaks => ModContent.GetInstance<EmodeTweaks>();
+		public static StorageTweaks Magitweaks => ModContent.GetInstance<StorageTweaks>();
 		public static InfernumTweaks Infernatweaks => ModContent.GetInstance<InfernumTweaks>();
 		public static WotGTweaks Solytweaks => ModContent.GetInstance<WotGTweaks>();
 		public static SpookyTweaks Spookitweaks => ModContent.GetInstance<SpookyTweaks>();
@@ -387,7 +388,8 @@ namespace Terratweaks
 								.Replace("alchtweaks", "alchemitweaks")
 								.Replace("eternitymode", "emode")
 								.Replace("spookytweaks", "spookitweaks")
-								.Replace("masochistmode", "masomode");
+								.Replace("masochistmode", "masomode")
+								.Replace("combinedstationsupport", "css");
 							#endregion
 
 							return settingToQuery switch
@@ -532,34 +534,33 @@ namespace Terratweaks
 								"client_hammushtip" or "hammushtip" => ClientConfig.HammushTooltip,
 								"client_hidefavoritedtips" => ClientConfig.HideFavoritedTips,
 
-								"craftableuncraftables_planterboxes" or "planterboxesrecipe" => Config.craftableUncraftables.PlanterBoxes,
-								"craftableuncraftables_gemcritters" or "gemcrittersrecipe" => Config.craftableUncraftables.GemCritters,
-								"craftableuncraftables_dungeonfurniture" or "dungeonfurniturerecipe" => Config.craftableUncraftables.DungeonFurniture,
-								"craftableuncraftables_obsidianfurniture" or "obsidianfurniturerecipe" => Config.craftableUncraftables.ObsidianFurniture,
-								"craftableuncraftables_structurebanners" or "structurebannersrecipe" => Config.craftableUncraftables.StructureBanners,
-								"craftableuncraftables_moss" or "mossrecipe" => Config.craftableUncraftables.Moss,
-								"craftableuncraftables_gravestones" or "gravestonesrecipe" => Config.craftableUncraftables.Gravestones,
-								"craftableuncraftables_geyser" or "geyserrecipe" => Config.craftableUncraftables.GeyserTraps,
-								"craftableuncraftables_trophies" or "trophiesrecipe" => Config.craftableUncraftables.Trophies,
-								"craftableuncraftables_clothiervoodoodoll" or "clothiervoodoodollrecipe" or "clothierdollrecipe" => Config.craftableUncraftables.ClothierVoodooDoll,
-								"craftableuncraftables_templetraps" or "templetrapsrecipe" => Config.craftableUncraftables.TempleTraps,
-								"craftableuncraftables_shimmerbottomlessandsponges" or "bottomlessandspongesshimmer" => Config.craftableUncraftables.ShimmerBottomlessAndSponges,
-								"craftableuncraftables_teamblocks" or "teamblocksrecipe" => Config.craftableUncraftables.TeamBlocks,
-								"craftableuncraftables_prehardunobtainables" or "prehardunobtainablesshimmer" => Config.craftableUncraftables.PrehardUnobtainables,
-								"craftableuncraftables_shimmerbossdrops" or "bossdropsshimmer" => Config.craftableUncraftables.ShimmerBossDrops,
-								"craftableuncraftables_shimmerblacklens" or "blacklensshimmer" => Config.craftableUncraftables.ShimmerBlackLens,
-								"craftableuncraftables_earlyechoblocks" or "earlyechoblocks" => Config.craftableUncraftables.EarlyEchoBlocks,
-								"craftableuncraftables_goldenfurniture" or "goldenfurniturerecipe" => Config.craftableUncraftables.GoldenFurniture,
-								"craftableuncraftables_handwarmer" or "handwarmerrecipe" => Config.craftableUncraftables.HandWarmer,
-								"craftableuncraftables_icemirror" or "icemirrorrecipe" => Config.craftableUncraftables.IceMirror,
-								"craftableuncraftables_biomechestweapons" or "biomechestweaponsrecipe" => Config.craftableUncraftables.BiomeChestWeapons,
-								"craftableuncraftables_shimmercounterweights" or "counterweightsshimmer" => Config.craftableUncraftables.ShimmerCounterweights,
-								"craftableuncraftables_shimmerbiomemimicdrops" or "biomemimicdropsshimmer" => Config.craftableUncraftables.ShimmerBiomeMimicDrops,
-								"craftableuncraftables_shimmerdesertshards" or "desertshardsshimmer" => Config.craftableUncraftables.ShimmerDesertShards,
-								"craftableuncraftables_shimmerenemysets" or "enemysetsshimmer" => Config.craftableUncraftables.ShimmerEnemySets,
+								"craftableuncraftables_planterboxes" or "planterboxesrecipe" => Config.PlanterBoxes,
+								"craftableuncraftables_gemcritters" or "gemcrittersrecipe" => Config.GemCritters,
+								"craftableuncraftables_dungeonfurniture" or "dungeonfurniturerecipe" => Config.DungeonFurniture,
+								"craftableuncraftables_obsidianfurniture" or "obsidianfurniturerecipe" => Config.ObsidianFurniture,
+								"craftableuncraftables_structurebanners" or "structurebannersrecipe" => Config.StructureBanners,
+								"craftableuncraftables_moss" or "mossrecipe" => Config.Moss,
+								"craftableuncraftables_gravestones" or "gravestonesrecipe" => Config.Gravestones,
+								"craftableuncraftables_geyser" or "geyserrecipe" => Config.GeyserTraps,
+								"craftableuncraftables_trophies" or "trophiesrecipe" => Config.Trophies,
+								"craftableuncraftables_clothiervoodoodoll" or "clothiervoodoodollrecipe" or "clothierdollrecipe" => Config.ClothierVoodooDoll,
+								"craftableuncraftables_templetraps" or "templetrapsrecipe" => Config.TempleTraps,
+								"craftableuncraftables_shimmerbottomlessandsponges" or "bottomlessandspongesshimmer" => Config.ShimmerBottomlessAndSponges,
+								"craftableuncraftables_teamblocks" or "teamblocksrecipe" => Config.TeamBlocks,
+								"craftableuncraftables_prehardunobtainables" or "prehardunobtainablesshimmer" => Config.PrehardUnobtainables,
+								"craftableuncraftables_shimmerbossdrops" or "bossdropsshimmer" => Config.ShimmerBossDrops,
+								"craftableuncraftables_shimmerblacklens" or "blacklensshimmer" => Config.ShimmerBlackLens,
+								"craftableuncraftables_earlyechoblocks" or "earlyechoblocks" => Config.EarlyEchoBlocks,
+								"craftableuncraftables_goldenfurniture" or "goldenfurniturerecipe" => Config.GoldenFurniture,
+								"craftableuncraftables_handwarmer" or "handwarmerrecipe" => Config.HandWarmer,
+								"craftableuncraftables_icemirror" or "icemirrorrecipe" => Config.IceMirror,
+								"craftableuncraftables_biomechestweapons" or "biomechestweaponsrecipe" => Config.BiomeChestWeapons,
+								"craftableuncraftables_shimmercounterweights" or "counterweightsshimmer" => Config.ShimmerCounterweights,
+								"craftableuncraftables_shimmerbiomemimicdrops" or "biomemimicdropsshimmer" => Config.ShimmerBiomeMimicDrops,
+								"craftableuncraftables_shimmerdesertshards" or "desertshardsshimmer" => Config.ShimmerDesertShards,
+								"craftableuncraftables_shimmerenemysets" or "enemysetsshimmer" => Config.ShimmerEnemySets,
 
 								"calamitweaks_asgardsvalorbuff" or "asgardsvalorbuff" => Calamitweaks.AsgardsValorBuff,
-								"calamitweaks_combinedstationsupport" or "calcombinedstationsupport" => Calamitweaks.CombinedStationSupport,
 								"calamitweaks_craftablehostileturrets" or "craftableuncraftables_hostileturrets" or "hostileturretsrecipe" or "hostileturretsshimmer" => Calamitweaks.CraftableHostileTurrets,
 								"calamitweaks_deificamuletbuff" or "deificamuletbuff" => Calamitweaks.DeificAmuletBuff,
 								"calamitweaks_drbuffs" or "caldrbuffs" => Calamitweaks.DRBuffs,
@@ -586,7 +587,6 @@ namespace Terratweaks
 								"infernatweaks_allowgamerchairininfernumscal" or "infernatweaks_allowgamerchairinscal" or "allowgamerchairininfernumscal" => Infernatweaks.AllowGamerChairInInfernumScal,
 
 								"thoritweaks_bombableadblocks" or "bombableadblocks" => Thoritweaks.BombableADBlocks,
-								"thoritweaks_combinedstationsupport" or "thorcombinedstationsupport" => Thoritweaks.CombinedStationSupport,
 								"thoritweaks_eatcooksfoodincombat" or "thoritweaks_cookbuff" or "eatcooksfoodincombat" or "cookbuff" => Thoritweaks.EatCooksFoodInCombat,
 								"thoritweaks_zenithrecipeoverhaul" or "thorzenithrecipeoverhaul" or "thoritweaks_zenithrecipe" or "thorzenithrecipe" => Thoritweaks.ZenithRecipeOverhaul,
 
@@ -601,6 +601,13 @@ namespace Terratweaks
 								"spookitweaks_betterwateringgourd" or "betterwateringgourd" => Spookitweaks.BetterWateringGourd,
 
 								"ancientweaks_yamatadisablessi" or "yamatadisablessi" => Ancientweaks_Classic.YamataDisablesSI,
+
+								"magitweaks_calamitycss" or "magitweaks_calcss" or "calamitycss" or "calcss" => Magitweaks.CalamityCSS,
+								"magitweaks_catalystcss" or "magitweaks_catacss" or "catalystcss" or "catacss" => Magitweaks.CatalystCSS,
+								"magitweaks_thoriumcss" or "magitweaks_thorcss" or "thoriumcss" or "thorcss" => Magitweaks.ThoriumCSS,
+								"magitweaks_reducedresearchcounts" or "reducedresearchcounts" => Magitweaks.ReducedResearchCounts,
+								"magitweaks_increasedmaxstack" or "magitweaks_increasedstacksize" or "increasedmaxstack" or "increasedstacksize" => Magitweaks.IncreasedMaxStack,
+								"magitweaks_repeatableshadowdiamonds" or "repeatableshadowdiamonds" => Magitweaks.RepeatableShadowDiamonds,
 
 								_ => throw new Exception($"Could not find Terratweaks config option with name \"{args[1]}\" or alias \"{settingToQuery}\"."),
 								#endregion
