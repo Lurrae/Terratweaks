@@ -781,10 +781,9 @@ Mods: {
 					Label: "[i:SlimeCrown] [i:MechanicalEye] Prevent Natural Boss Spawns"
 					Tooltip:
 						'''
-						Disables the ability for vanilla bosses, namely the Eye of Cthulhu, Deerclops, and mechanical bosses, to spawn naturally
+						Disables the ability for vanilla bosses, namely King Slime, Eye of Cthulhu, Deerclops, and the mechanical bosses, to spawn naturally
 						The bosses can still be spawned manually of course!
-						Note: This config option currently does not affect King Slime's ability to spawn in the outer thirds of the world, due to limitations within TML
-						It also does not affect any modded bosses that can spawn naturally
+						Note: This config option does not affect any modded bosses that can spawn naturally
 						'''
 				}
 
