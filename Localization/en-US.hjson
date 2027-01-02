@@ -83,7 +83,7 @@ Mods: {
 				}
 
 				BannersDontSpamChat: {
-					Label: "[i:GreenSlimeBanner] [i:Megaphone] Banner announcements appear in the world"
+					Label: "[i:GreenSlimeBanner] [i:Megaphone] Banner Announcements Appear in the World"
 					Tooltip: When a player kills enough enemies to obtain a banner, text appears in the world below all players instead of printing a message in chat
 				}
 
@@ -164,12 +164,12 @@ Mods: {
 
 				DeerclopsRegens: {
 					Label: "[i:DeerThing] Deerclops Heals Out of Combat"
-					Tooltip: If no living players are within 1000 blocks of Deerclops, he will regenerate HP based on the below config value
+					Tooltip: If no living players are within 1000 blocks of Deerclops, Deerclops will regenerate HP based on the below config value
 				}
 
 				DeerRegenAmt: {
 					Label: "[i:DeerThing] Deerclops Regeneration Speed (HP/sec)"
-					Tooltip: The amount of health Deerclops should regenerate per second. Has no effect if the above config value is disabled
+					Tooltip: The amount of health Deerclops should regenerate per second. Has no effect if the above config option is disabled
 				}
 
 				DeerWeaponsRework: {
@@ -273,7 +273,7 @@ Mods: {
 				}
 
 				NoDamageVariance: {
-					Label: "[i:DPSMeter] Consistent damage"
+					Label: "[i:DPSMeter] Consistent Damage"
 					Tooltip:
 						'''
 						Removes the damage variance from attacks, so every hit will always deal the same exact damage
@@ -324,7 +324,7 @@ Mods: {
 				}
 
 				OreUnification: {
-					Label: "[i:CopperPickaxe] [i:TinPickaxe] Unified pre-HM Ore Gear"
+					Label: "[i:CopperPickaxe] [i:TinPickaxe] Unified Pre-Hardmode Ore Gear"
 					Tooltip:
 						'''
 						Unifies the stats of all eight early pre-Hardmode ores so that both ores of a tier make equally strong weapons
@@ -366,7 +366,7 @@ Mods: {
 				}
 
 				OldChestDungeon: {
-					Label: "[i:Chest] Old Shaking Chest only spawns in the Dungeon"
+					Label: "[i:Chest] Old Shaking Chest Only Spawns in the Dungeon"
 					Tooltip: Prevents the Old Shaking Chest spawning outside of the Dungeon. After all, it can only be unlocked if you have a Golden Key, and you probably won't have those on hand outside of the Dungeon
 				}
 
@@ -376,7 +376,7 @@ Mods: {
 				}
 
 				PostEyeSandstorms: {
-					Label: "[i:AncientBattleArmorMaterial] [i:SuspiciousLookingEye] Progression-locked sandstorms"
+					Label: "[i:AncientBattleArmorMaterial] [i:SuspiciousLookingEye] Progression-Locked Sandstorms"
 					Tooltip:
 						'''
 						Sandstorms cannot happen until the {$NPCName.EyeofCthulhu} is defeated, and attempting to summon one (such as with the Forbidden Scarab from Fargo's Mutant Mod) will not work
@@ -385,12 +385,12 @@ Mods: {
 				}
 
 				ReaverSharkTweaks: {
-					Label: "[i:ReaverShark] Reaver Shark tweaks"
+					Label: "[i:ReaverShark] Reaver Shark Tweaks"
 					Tooltip: The Reaver Shark's pickaxe power is increased back to 100%, but can only be fished up if you have defeated an evil boss or Skeletron
 				}
 
 				SIRework: {
-					Label: "[i:EmpressFlightBooster] Soaring Insignia rework"
+					Label: "[i:EmpressFlightBooster] Soaring Insignia Rework"
 					Tooltip:
 						'''
 						The Soaring Insignia is nerfed, providing only 10% extra jump speed, 1.1x acceleration, and +25% flight time
@@ -411,12 +411,12 @@ Mods: {
 				}
 
 				SoilSolutionsPreML: {
-					Label: "[i:DirtSolution] Steampunker sells 1.4.4 solutions pre-ML"
+					Label: "[i:DirtSolution] Steampunker Sells 1.4.4 Solutions Pre-Moon Lord"
 					Tooltip: Changes the requirements for the {$ItemName.DirtSolution}, {$ItemName.SandSolution}, and {$ItemName.SnowSolution} so they are sold at the same time as other solutions
 				}
 
 				SolutionsOnGFB: {
-					Label: "[i:Clentaminator] Clentaminator/Solutions on Remix seed post-ML"
+					Label: "[i:Clentaminator] Clentaminator/Solutions on Remix Seed Post-Moon Lord"
 					Tooltip:
 						'''
 						On the Remix seed (and Get Fixed Boi by proxy), the {$ItemName.Clentaminator} and its solutions will be sold once Moon Lord is defeated, regardless of what biome the Steampunker is in
@@ -457,22 +457,22 @@ Mods: {
 				}
 
 				UmbrellaHatRework: {
-					Label: "[i:UmbrellaHat] Umbrella Hat rework"
+					Label: "[i:UmbrellaHat] Umbrella Hat Rework"
 					Tooltip: Reworks the Umbrella Hat vanity item into a helmet which grants fall damage immunity and lets you hold jump in midair to slow your descent
 				}
 
 				RoyalGel: {
-					Label: "[i:RoyalGel] Royal Gel buff"
+					Label: "[i:RoyalGel] Royal Gel Buff"
 					Tooltip: If Queen Slime has been defeated, the Royal Gel pacifies the King and Queen Slime's minions
 				}
 
 				HivePack: {
-					Label: "[i:HiveBackpack] Hive Pack buff"
+					Label: "[i:HiveBackpack] Hive Pack Buff"
 					Tooltip: If Plantera has been defeated, the Hive Pack makes affected weapons inflict Acid Venom!
 				}
 
 				BoneHelm: {
-					Label: "[i:BoneHelm] Bone Helm buff"
+					Label: "[i:BoneHelm] Bone Helm Buff"
 					Tooltip: Increases the base damage of the Bone Helm's projectiles from 18 to 24, and its projectiles gain numerous buffs in Hardmode
 				}
 
@@ -624,7 +624,7 @@ Mods: {
 				}
 
 				BoneGlove: {
-					Label: "[i:BoneGlove] Bone Glove buff"
+					Label: "[i:BoneGlove] Bone Glove Buff"
 					Tooltip:
 						'''
 						If Skeletron Prime has been defeated, the following buffs are applied to the Bone Glove:
@@ -635,7 +635,7 @@ Mods: {
 				}
 
 				EyeShield: {
-					Label: "[i:EoCShield] Shield of Cthulhu buff"
+					Label: "[i:EoCShield] Shield of Cthulhu Buff"
 					Tooltip:
 						'''
 						If the Twins have been defeated, the Shield of Cthulhu's dash inflicts Cursed Inferno!
@@ -644,7 +644,7 @@ Mods: {
 				}
 
 				WormBrain: {
-					Label: "[i:WormScarf] [i:BrainOfConfusion] Worm Scarf/Brain of Confusion buff"
+					Label: "[i:WormScarf] [i:BrainOfConfusion] Worm Scarf/Brain of Confusion Buff"
 					Tooltip:
 						'''
 						If the Destroyer has been defeated, buffs both the Worm Scarf and the Brain of Confusion
@@ -683,7 +683,7 @@ Mods: {
 				}
 
 				FrostHydraBuff: {
-					Label: "[i:StaffoftheFrostHydra] Frost Hydra buff"
+					Label: "[i:StaffoftheFrostHydra] Frost Hydra Buff"
 					Tooltip:
 						'''
 						The longer a Frost Hydra remains locked on to the same target, the faster it fires
@@ -921,7 +921,7 @@ Mods: {
 				}
 
 				PulseBowDrops: {
-					Label: "[i:PulseBow] Traveling Merchant Drops Pulse Bow post-Plantera"
+					Label: "[i:PulseBow] Traveling Merchant Drops Pulse Bow Post-Plantera"
 					Tooltip: Gives the Traveling Merchant a 1/8 chance to drop the Pulse Bow on death if Plantera has been defeated
 				}
 
@@ -1061,51 +1061,51 @@ Mods: {
 
 				ConvertibleMushrooms: {
 					Label: "[i:VileMushroom] [i:ViciousMushroom] [i:Mushroom] Convertible Mushrooms"
-					Tooltip: Enables recipes to turn mushrooms into Vile/Vicious ones using 5 of the corresponding powder, or purify evil mushrooms with 5 {$ItemName.PurificationPowder}
+					Tooltip: Enables crafting recipes to turn mushrooms into Vile/Vicious ones using 5 of the corresponding powder, or purify evil mushrooms with 5 {$ItemName.PurificationPowder}
 				}
 
 				ClothierVoodooDoll: {
 					Label: "[i:ClothierVoodooDoll] Clothier Voodoo Doll"
-					Tooltip: Enables a recipe to turn a Guide Voodoo Doll and Red Hat into a Clothier Voodoo Doll at a Demon/Crimson Altar
+					Tooltip: Enables a crafting recipe to turn a Guide Voodoo Doll and Red Hat into a Clothier Voodoo Doll at a Demon/Crimson Altar
 				}
 
 				DungeonFurniture: {
 					Label: "[i:BlueDungeonVase] [i:GreenDungeonVase] [i:PinkDungeonVase] Dungeon Furniture"
-					Tooltip: Enables recipes for all furniture items generated in the dungeon, and adds Dungeon paintings to the Painter's decor shop when he's located in the Dungeon
+					Tooltip: Enables crafting recipes for all furniture items generated in the dungeon, and adds Dungeon paintings to the Painter's decor shop when he's located in the Dungeon
 				}
 
 				EarlyEchoBlocks: {
 					Label: "[i:EchoBlock] Early Echo Blocks"
 					Tooltip:
 						'''
-						Enables recipes for Echo Blocks using Glass at a Glass Kiln in a Graveyard, making them available very early on
+						Enables crafting recipes for Echo Blocks using Glass at a Glass Kiln in a Graveyard, making them available very early on
 						Spectre Goggles and Echo Coating remain post-Plantera, and the Echo Chamber remains post-Skeletron
 						'''
 				}
 
 				GemCritters: {
 					Label: "[i:GemBunnyAmethyst] [i:GemSquirrelAmethyst] Gem Critters"
-					Tooltip: Enables recipes for all gem bunnies and squirrels- 1 of the base critter and 5 of the relevant gem!
+					Tooltip: Enables crafting recipes for all gem bunnies and squirrels- 1 of the base critter and 5 of the relevant gem!
 				}
 
 				GeyserTraps: {
 					Label: "[i:GeyserTrap] Geysers"
-					Tooltip: Enables a recipe to craft Geyser traps with 25 Stone and 5 Living Fire Blocks at a Heavy Work Bench
+					Tooltip: Enables a crafting recipe to craft Geyser traps with 25 Stone and 5 Living Fire Blocks at a Heavy Work Bench
 				}
 
 				TempleTraps: {
 					Label: "[i:SuperDartTrap] [i:SpearTrap] [i:SpikyBallTrap] [i:FlameTrap] Jungle Temple Traps"
-					Tooltip: Enables recipes to craft the Jungle Temple's various traps using some Lihzahrd Bricks and other relevant materials
+					Tooltip: Enables crafting recipes to craft the Jungle Temple's various traps using some Lihzahrd Bricks and other relevant materials
 				}
 
 				ObsidianFurniture: {
 					Label: "[i:ObsidianVase] Obsidian Furniture"
-					Tooltip: Enables recipes for all furniture items generated in the Underworld's ruined houses, and adds their paintings to the Painter's decor shop when he's located in the Underworld
+					Tooltip: Enables crafting recipes for all furniture items generated in the Underworld's ruined houses, and adds their paintings to the Painter's decor shop when he's located in the Underworld
 				}
 
 				PlanterBoxes: {
 					Label: "[i:DayBloomPlanterBox] Planter Boxes"
-					Tooltip: Enables recipes for every type of planter box- 25 of a relevant soil, 25 of a relevant wood, and one seed makes 25 planter boxes for that seed!
+					Tooltip: Enables crafting recipes for every type of planter box- 25 of a relevant soil, 25 of a relevant wood, and one seed makes 25 planter boxes for that seed!
 				}
 
 				ShimmerBlackLens: {
@@ -1171,35 +1171,35 @@ Mods: {
 
 				StructureBanners: {
 					Label: "[i:WorldBanner] [i:AnkhBanner] [i:NecromanticSign] [i:HellHammerBanner] Structure Banners"
-					Tooltip: Enables recipes for all banners generated in a structure
+					Tooltip: Enables crafting recipes for all banners that normally can only be found in structures
 				}
 
 				TeamBlocks: {
 					Label: "[i:TeamBlockRed] [i:TeamBlockRedPlatform] Team Blocks"
-					Tooltip: Enables recipes to turn 25 Stone and a dye into 25 Team Blocks of the dye's color, as well as crafting Team Platforms in the same way as normal platforms
+					Tooltip: Enables crafting recipes to turn 25 Stone and a dye into 25 Team Blocks of the dye's color, as well as crafting Team Platforms in the same way as normal platforms
 				}
 
 				GoldenFurniture: {
 					Label: "[i:GoldenBathtub] Golden Furniture"
-					Tooltip: Enables recipes for all of the Golden furniture items dropped by the Pirates
+					Tooltip: Enables crafting recipes for all of the Golden furniture items dropped by the Pirates
 				}
 
 				HandWarmer: {
 					Label: "[i:HandWarmer] Hand Warmer"
-					Tooltip: Enables a recipe for the Hand Warmer: 15 Silk + 5 Flinx Fur + Warmth Potion @ Loom
+					Tooltip: Enables a crafting recipe for the Hand Warmer: 15 Silk + 5 Flinx Fur + Warmth Potion @ Loom
 				}
 
 				IceMirror: {
 					Label: "[i:IceMirror] Ice Mirror"
-					Tooltip: Enables a recipe to turn a Magic Mirror into an Ice Mirror: Magic Mirror + 50 Ice Blocks @ Ice Machine
+					Tooltip: Enables a crafting recipe to turn a Magic Mirror into an Ice Mirror: Magic Mirror + 50 Ice Blocks @ Ice Machine
 				}
 
 				BiomeChestWeapons: {
 					Label: "[i:VampireKnives] Biome Chest Weapons"
 					Tooltip:
 						'''
-						Enables a recipe to combine any biome key with some Ectoplasm to create that biome key's weapon!
-						Includes Thorium support, and also enables a recipe for Calamity's Heavenfallen Stardisk,
+						Enables a crafting recipe to combine any biome key with some Ectoplasm to create that biome key's weapon!
+						Includes Thorium support, and also features a recipe for Calamity's Heavenfallen Stardisk,
 						though it uses vastly different ingredients from the other recipes since the Astral Chest doesn't have a key and isn't locked behind Plantera
 						'''
 				}
@@ -1428,7 +1428,7 @@ Mods: {
 				}
 
 				EstimatedDPS: {
-					Label: "[i:DPSMeter] DPS Meter shows estimated DPS"
+					Label: "[i:DPSMeter] DPS Meter Shows Estimated DPS"
 					Tooltip:
 						'''
 						When you have a DPS Meter (or any item that gives its effects) in your inventory, all weapons will list an estimated DPS in their tooltip
@@ -1453,7 +1453,7 @@ Mods: {
 				}
 
 				NoRandomCrit: {
-					Label: "[i:GalaxyPearl] Consistent critical hits"
+					Label: "[i:GalaxyPearl] Consistent Critical Hits"
 					Tooltip:
 						'''
 						Removes random critical hits, and replaces them with a much more consistent system
@@ -1463,7 +1463,7 @@ Mods: {
 				}
 
 				PermBuffTips: {
-					Label: "[i:LifeCrystal] [i:AegisCrystal] Improved permanent buff tooltips"
+					Label: "[i:LifeCrystal] [i:AegisCrystal] Improved Permanent Buff Tooltips"
 					Tooltip:
 						'''
 						Permanent buff items (such as the Vital Crystal) will display an extra tooltip line when they've been consumed
@@ -1473,7 +1473,7 @@ Mods: {
 				}
 
 				StatsInTip: {
-					Label: "[i:PDA] Improved weapon tooltips"
+					Label: "[i:PDA] Improved Weapon Tooltips"
 					Tooltip:
 						'''
 						Weapons (and any other item which lists knockback and use time) will list an exact value
@@ -1482,7 +1482,7 @@ Mods: {
 				}
 
 				WingStatsInTip: {
-					Label: "[i:AngelWings] Improved wing tooltips"
+					Label: "[i:AngelWings] Improved Wing Tooltips"
 					Tooltip:
 						'''
 						Wings will directly list their stats in their tooltip, like flight time, horizontal speed, etc.
@@ -1554,7 +1554,7 @@ Mods: {
 				}
 
 				HideItemModifiedTips: {
-					Label: "[i:Wrench] Hide 'Item modified by Terratweaks' Tooltips"
+					Label: "[i:Wrench] Hide Modified Item Tooltips"
 					Tooltip:
 						'''
 						Hides all tooltips stating that a given item was modified by Terratweaks
@@ -1563,7 +1563,7 @@ Mods: {
 				}
 
 				HideFavoritedTips: {
-					Label: "[i:StarTopper1] Hide 'Marked as favorite' Tooltip"
+					Label: "[i:StarTopper1] Hide Favorited Tooltip"
 					Tooltip: Hides the additional tooltip vanilla Terraria adds to every favorited item
 				}
 			}
@@ -1587,7 +1587,7 @@ Mods: {
 				}
 
 				AsgardsValorBuff: {
-					Label: "[i:CalamityMod/AsgardsValor] [i:CalamityMod/OrnateShield] Ornate Shield & Asgard's Valor Nerf Reversion"
+					Label: "[i:CalamityMod/OrnateShield] [i:CalamityMod/AsgardsValor] Ornate Shield & Asgard's Valor Nerf Reversion"
 					Tooltip:
 						'''
 						Re-adds the Ankh Shield to the recipe of Asgard's Valor
@@ -1751,7 +1751,7 @@ Mods: {
 				}
 
 				RevertVanillaBossAIChanges: {
-					Label: "[i:SuspiciousLookingEye] Undo non-Rev+ Boss AI Changes"
+					Label: "[i:SuspiciousLookingEye] Undo Non-Rev+ Boss AI Changes"
 					Tooltip:
 						'''
 						Reverts all vanilla boss AI changes done by Calamity outside of Revengeance and Death Mode changes
