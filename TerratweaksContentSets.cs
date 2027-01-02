@@ -233,6 +233,48 @@ namespace Terratweaks
 		public static bool[] WeakToChilled = NPCID.Sets.Factory.CreateNamedSet(WeakToChilled_Key)
 			.Description(WeakToChilled_Desc)
 			.RegisterBoolSet(false);
+
+		const string BleedingImmune_Key = "BleedingImmune";
+		const string BleedingImmune_Desc = "If set to true for an NPC type, they are given immunity to the Bleeding debuff when the \"Bleeding Works on Enemies\" config option is enabled";
+
+		public static bool[] BleedingImmune = NPCID.Sets.Factory.CreateNamedSet(BleedingImmune_Key)
+			.Description(BleedingImmune_Desc)
+			.RegisterBoolSet(false);
+
+		const string BleedingResist_Key = "BleedingResist";
+		const string BleedingResist_Desc = "If set to true for an NPC type, they will have their movement speed reduced less by the Bleeding debuff when the \"Bleeding Works on Enemies\" config option is enabled. Mostly used for bosses that don't set NPC.boss like Eater of Worlds";
+
+		public static bool[] BleedingResist = NPCID.Sets.Factory.CreateNamedSet(BleedingResist_Key)
+			.Description(BleedingResist_Desc)
+			.RegisterBoolSet(false, NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail);
+
+		const string WeakToBleeding_Key = "WeakToBleeding";
+		const string WeakToBleeding_Desc = "If set to true for an NPC type, they will override the default Bleeding resistance/immunity given to bosses and certain enemy types when the \"Bleeding Works on Enemies\" config option is enabled";
+
+		public static bool[] WeakToBleeding = NPCID.Sets.Factory.CreateNamedSet(WeakToBleeding_Key)
+			.Description(WeakToBleeding_Desc)
+			.RegisterBoolSet(false);
+
+		const string WebbedImmune_Key = "WebbedImmune";
+		const string WebbedImmune_Desc = "If set to true for an NPC type, they are given immunity to the Webbed debuff when the \"Webbed Works on Enemies\" config option is enabled";
+
+		public static bool[] WebbedImmune = NPCID.Sets.Factory.CreateNamedSet(WebbedImmune_Key)
+			.Description(WebbedImmune_Desc)
+			.RegisterBoolSet(false);
+
+		const string WebbedResist_Key = "WebbedResist";
+		const string WebbedResist_Desc = "If set to true for an NPC type, they will have their movement speed reduced less by the Webbed debuff when the \"Webbed Works on Enemies\" config option is enabled. Mostly used for bosses that don't set NPC.boss like Eater of Worlds";
+
+		public static bool[] WebbedResist = NPCID.Sets.Factory.CreateNamedSet(WebbedResist_Key)
+			.Description(WebbedResist_Desc)
+			.RegisterBoolSet(false, NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail);
+
+		const string WeakToWebbed_Key = "WeakToWebbed";
+		const string WeakToWebbed_Desc = "If set to true for an NPC type, they will override the default Webbed resistance/immunity given to bosses and certain enemy types when the \"Webbed Works on Enemies\" config option is enabled";
+
+		public static bool[] WeakToWebbed = NPCID.Sets.Factory.CreateNamedSet(WeakToWebbed_Key)
+			.Description(WeakToWebbed_Desc)
+			.RegisterBoolSet(false);
 		#endregion
 
 		#region BuffID.Sets

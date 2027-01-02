@@ -24,22 +24,22 @@ namespace Terratweaks.NPCs
 		// The config check makes it possible to disable these changes should another mod have issues with them
 		public override void SetDefaults(NPC npc)
 		{
-			// Spiders and bosses are immune to the slowing effects of Webbed
-			// Also checks if the enemy is already immune, such as from another mod (that's what the "|=" is for, it keeps existing true values intact)
-			if (Terratweaks.Config.SpiderSetBonus)
-				npc.buffImmune[BuffID.Webbed] |= npc.NPCCanStickToWalls() || npc.boss;
+			// All spider-type enemies are automatically immune to the slowing effects of Webbed
+			// If another mod makes them immune to Webbed, that applies too (that's what the "|=" is for, it keeps existing true values intact)
+			if (Terratweaks.Config.WebEnemies)
+				npc.buffImmune[BuffID.Webbed] |= (TerratweaksContentSets.WebbedImmune[npc.type] || npc.NPCCanStickToWalls()) && !TerratweaksContentSets.WeakToWebbed[npc.type];
 
-			// Any non-organic enemies are immune to Bleeding
+			// All non-organic enemies are automatically immune to Bleeding
 			// If another mod makes them immune to Bleeding, that applies too (that's what the "|=" is for, it keeps existing true values intact)
 			// Note that "IsProbablyOrganic()" says 'Probably' for a reason; modded hit sounds are not accounted for,
-			// so any enemies that use a modded hit sound will automatically not be immune unless the mod they come from makes them immune by default
-			if (Terratweaks.Config.PaperCuts)
-				npc.buffImmune[BuffID.Bleeding] |= !IsProbablyOrganic(npc);
+			// so any enemies that use a modded hit sound may not be immune unless the mod they come from makes them immune by default
+			if (Terratweaks.Config.BleedEnemies)
+				npc.buffImmune[BuffID.Bleeding] |= (TerratweaksContentSets.WebbedImmune[npc.type] || !IsProbablyOrganic(npc)) && !TerratweaksContentSets.WeakToWebbed[npc.type];
 
-			// Any cold enemies or enemies specified in the chilled immune content set are immune to the slowing effects of Chilled
-			// If another mod makes them immune to Bleeding, that applies too (that's what the "|=" is for, it keeps existing true values intact)
+			// All cold enemies are automatically immune to the slowing effects of Chilled
+			// If another mod makes them immune to Chilled, that applies too (that's what the "|=" is for, it keeps existing true values intact)
 			if (Terratweaks.Config.ChillEnemies)
-				npc.buffImmune[BuffID.Chilled] |= TerratweaksContentSets.ChilledImmune[npc.type] || npc.coldDamage;
+				npc.buffImmune[BuffID.Chilled] |= (TerratweaksContentSets.ChilledImmune[npc.type] || npc.coldDamage) && !TerratweaksContentSets.WeakToChilled[npc.type];
 		}
 
 		// Any enemy with one of these hit sounds is probably inorganic
@@ -92,6 +92,12 @@ namespace Terratweaks.NPCs
 			return true;
 		}
 
+		// Checks the whitelist and blacklist instead of just blindly trusting npc.boss
+		private static bool IsActuallyABoss(NPC npc)
+		{
+			return (npc.boss || Terratweaks.Config.BossWhitelist.Any(n => n.Type == npc.type)) && !Terratweaks.Config.BossBlacklist.Any(n => n.Type == npc.type);
+		}
+
 		public override void AI(NPC npc)
 		{
 			if (Terratweaks.Config.ChillEnemies)
@@ -111,9 +117,9 @@ namespace Terratweaks.NPCs
 		public override void UpdateLifeRegen(NPC npc, ref int damage)
 		{
 			// TODO: It would probably be ideal to not do anything if another mod already makes Bleeding do something,
-			//		 but for now just checking that the paper cut config is active works fine; if another mod makes Bleeding have an effect,
-			//		 paper cuts can just be disabled to resolve the conflicts
-			if (Terratweaks.Config.PaperCuts)
+			//		 but for now just using a config works fine; if another mod makes Bleeding have an effect,
+			//		 our Bleeding effect can just be disabled to resolve the conflicts
+			if (Terratweaks.Config.BleedEnemies)
 			{
 				if (npc.HasBuff(BuffID.Bleeding) && !npc.buffImmune[BuffID.Bleeding])
 				{
@@ -126,16 +132,22 @@ namespace Terratweaks.NPCs
 				}
 			}
 
-			Player player = Main.player[Main.myPlayer];
+			Player player = Main.LocalPlayer;
 			TerratweaksPlayer tPlr = player.GetModPlayer<TerratweaksPlayer>();
 
-			// 50% slowdown from Webbed
-			if (tPlr.spiderWeb && npc.damage > 0 && npc.Distance(Main.player[Main.myPlayer].Center) <= 64 && !npc.buffImmune[BuffID.Webbed])
-				npc.velocity *= 0.5f;
+			float enemySpeed = 1f;
 
-			// 25% slowdown from Chilled
-			if (npc.HasBuff(BuffID.Chilled) && !npc.buffImmune[BuffID.Chilled])
-				npc.velocity *= 0.75f;
+			// 50% slowdown from Webbed, or 20% slowdown if the victim is a boss or resistant to Webbed
+			if (Terratweaks.Config.WebEnemies && npc.HasBuff(BuffID.Webbed) && !npc.buffImmune[BuffID.Webbed])
+				enemySpeed *= ((IsActuallyABoss(npc) || TerratweaksContentSets.WebbedResist[npc.type]) && !TerratweaksContentSets.WeakToWebbed[npc.type]) ? 0.8f : 0.5f;
+
+			// 25% slowdown from Chilled, or 10% slowdown if the victim is a boss or resistant to Chilled
+			if (Terratweaks.Config.ChillEnemies && npc.HasBuff(BuffID.Chilled) && !npc.buffImmune[BuffID.Chilled])
+				enemySpeed *= ((IsActuallyABoss(npc) || TerratweaksContentSets.ChilledResist[npc.type]) && !TerratweaksContentSets.WeakToChilled[npc.type]) ? 0.9f : 0.75f;
+
+			// This technically supports enemies moving faster OR slower than normal, but currently only slowing effects are implemented
+			if (enemySpeed != 1f)
+				npc.position += npc.velocity * (enemySpeed - 1f);
 		}
 
 		public override void DrawEffects(NPC npc, ref Color drawColor)
@@ -143,7 +155,7 @@ namespace Terratweaks.NPCs
 			// TODO: Ditto the todo in UpdateLifeRegen()
 			//		 tl;dr: Would prefer to check if another mod adds functionality to Bleeding instead of just checking the config,
 			//		 but for now this is fine
-			if (Terratweaks.Config.PaperCuts)
+			if (Terratweaks.Config.BleedEnemies)
 			{
 				if (npc.HasBuff(BuffID.Bleeding) && !npc.buffImmune[BuffID.Bleeding] && Main.rand.NextBool(30))
 				{

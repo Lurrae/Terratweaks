@@ -79,69 +79,7 @@ Mods: {
 					BuffTweaks: Buff Tweaks
 					Crafting: Crafting Recipes
 					Shimmer: Shimmer Transmutations
-				}
-
-				craftableUncraftables: {
-					Label: Craftable Uncraftables
-					Tooltip:
-						'''
-						Contains toggles that enable custom recipes for otherwise-uncraftable vanilla items!
-						Does not automatically support modded items, but manual support for some mods (currently only Thorium) may be included on my end
-						'''
-				}
-
-				calamitweaks: {
-					Label: Calamitweaks
-					Tooltip:
-						'''
-						Contains toggles that change various things about the Calamity Mod, if it's enabled
-						These options do nothing if that mod is not enabled
-						'''
-				}
-
-				thoritweaks: {
-					Label: Thoritweaks
-					Tooltip:
-						'''
-						Contains toggles that change various things about the Thorium Mod, if it's enabled
-						These options do nothing if that mod is not enabled
-						'''
-				}
-
-				alchemitweaks: {
-					Label: Alchemitweaks
-					Tooltip:
-						'''
-						Contains toggles that change various things about the Alchemist NPC Lite mod, if it's enabled
-						These options do nothing if that mod is not enabled, including if you have the full version of Alchemist NPC!
-						'''
-				}
-
-				eternitweaks: {
-					Label: Eternitweaks
-					Tooltip:
-						'''
-						Contains toggles that change various things about Eternity Mode and Masochist Mode from Fargo's Souls Mod, if it's enabled
-						These options do nothing if that mod is not enabled, and most have no effect on content outside of Emode/Masomode
-						'''
-				}
-
-				spookitweaks: {
-					Label: Spookitweaks
-					Tooltip:
-						'''
-						Contains toggles that change various things about the Spooky Mod, if it's enabled
-						These options do nothing if that mod is not enabled
-						'''
-				}
-
-				ancientweaks_classic: {
-					Label: Ancientweaks (Classic)
-					Tooltip:
-						'''
-						Contains toggles that change various things about the Ancients Awakened Classic mod, if it's enabled
-						These options do nothing if that mod is not enabled
-						'''
+					Technical: Technical
 				}
 
 				BannersDontSpamChat: {
@@ -930,20 +868,20 @@ Mods: {
 				}
 
 				BossWhitelist: {
-					Label: "[i:SuspiciousLookingEye] Summon Cooldown Boss Whitelist"
+					Label: "[i:SuspiciousLookingEye] Boss Whitelist"
 					Tooltip:
 						'''
-						Any entities in this whitelist will force summoner weapons to go on cooldown while it's alive, even if they're not tagged as a "boss" or "danger" internally
-						The blacklist takes priority over the whitelist, so if an NPC is in both lists, they will not apply the summon cooldown
-						The Eater of Worlds' head is included by default, since EoW doesn't actually count as a boss internally so as to not drop the full boss loot table from every segment
+						Any entities in this whitelist will count as a boss, even if they're not tagged as a "boss" or "danger" internally, for any features that check those
+						The blacklist takes priority over the whitelist, so if an NPC is in both lists, they will not count as a boss
+						The Eater of Worlds' segments are included by default, since EoW doesn't actually count as a boss internally so as to not drop the full boss loot table from every segment
 						'''
 				}
 
 				BossBlacklist: {
-					Label: "[i:SuspiciousLookingEye] Summon Cooldown Boss Blacklist"
+					Label: "[i:SuspiciousLookingEye] Boss Blacklist"
 					Tooltip:
 						'''
-						Any entities in this blacklist will not cause summoner weapons to go on cooldown, even if they're tagged as a "boss" or "danger" internally
+						Any entities in this blacklist will not count as a boss, even if they're tagged as a "boss" or "danger" internally, for any features that check those
 						The celestial pillars and Martian Probe are included in this blacklist by default, since they're tagged as "dangers" without really being bosses
 						'''
 				}
@@ -1079,10 +1017,36 @@ Mods: {
 					Label: "[i:IceBlock] Chilled Works on Enemies"
 					Tooltip:
 						'''
-						Applies a slowdown effect to enemies who have the Chilled debuff (also clears the Chilled debuff if the enemy touches lava or is set on fire). Disable this if you have other mods which already do this
-						Bosses and certain enemies aren't slowed as much by Chilled, but can still be affected (with some exceptions, like Deerclops being fully immune)
-						This config option by itself does not inflict Chilled on enemies in any way. It is solely intended to be used alongside the "Frostburn Arrow Rework" above
-						Additionally, certain enemies are hard-coded to be immune to Chilled. This list of enemies does not natively include most modded enemies, but due to checking various content sets it is possible for modded enemies to be supported
+						If an enemy is inflicted with the Chilled debuff, they will move 25% slower (10% slower if they're a boss or tagged as "resistant")
+						Enemies which are set on fire or touch lava will automatically lose the Chilled debuff
+						Disable this if you have other mods which already give the Chilled debuff an effect on enemies
+						This config option by itself does not inflict Chilled on enemies in any way, and only implements an effect for when other config options need it
+						Additionally, certain enemies are set to be immune to Chilled, specifically ones which do cold damage as well as Deerclops
+						Modded enemies that deal cold damage are also immune, but no native support for other modded enemies is included currently
+						'''
+				}
+
+				BleedEnemies: {
+					Label: "[i:BloodMoonStarter] Bleeding Works on Enemies"
+					Tooltip:
+						'''
+						If an enemy is inflicted with the Bleeding debuff, they will take damage over time and will have natural life regeneration nullified if they somehow had any
+						Disable this if you have other mods which already give the Bleeding debuff an effect on enemies
+						This config option by itself does not inflict Bleeding on enemies in any way, and only implements an effect for when other config options need it
+						Additionally, certain enemies are set to be immune to Bleeding, specifically ones with "inorganic" AI styles or hurt sounds
+						Modded enemies that use these AI styles or hurt sounds are also immune, but no native support for other modded enemies is included currently
+						'''
+				}
+
+				WebEnemies: {
+					Label: "[i:Cobweb] Webbed Works on Enemies"
+					Tooltip:
+						'''
+						If an enemy is inflicted with the Webbed debuff, they will move 50% slower (20% slower if they're a boss or tagged as "resistant")
+						Disable this if you have other mods which already do this
+						This config option by itself does not inflict Webbed on enemies in any way, and only implements an effect for when other config options need it
+						Additionally, certain enemies are set to be immune to Webbed, specifically ones which climb walls like Wall Creepers
+						Modded enemies that climb walls are also immune, but no native support for other modded enemies is included currently
 						'''
 				}
 
@@ -2252,6 +2216,7 @@ Mods: {
 			MythrilExplosion.DisplayName: Mythril Explosion
 			Probe.DisplayName: Probe
 			FrostArrow.DisplayName: Frost Arrow
+			SpiderWeb.DisplayName: Spider Web
 		}
 
 		# Buff names and tooltips
@@ -2273,7 +2238,8 @@ Mods: {
 				'''
 				You can cling to walls
 				Grants immunity to the Webbed debuff
-				A large cobweb surrounds you, slowing hostile NPCs and projectiles that touch it
+				Enemies with any whip tag effect will spawn slowing cobwebs when hit by a minion or sentry
+				Up to 5 cobwebs can exist at once, and they disappear on their own after 30 seconds
 				'''
 			Cobalt: Striking an enemy increases your defense by 10 and grants immunity to knockback
 			Mythril: Hit enemies release a mythril flame explosion

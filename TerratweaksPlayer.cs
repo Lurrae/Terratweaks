@@ -381,8 +381,8 @@ namespace Terratweaks
 			return resultIdx;
 		}
 
-		bool scalingUp;
-		float scale;
+		//bool scalingUp;
+		//float scale;
 		public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
 		{
 			// Do nothing if drawing an afterimage of the player
@@ -390,7 +390,7 @@ namespace Terratweaks
 				return;
 
 			// Draw spider web around the player
-			if (spiderWeb)
+			/*if (spiderWeb)
 			{
 				Texture2D texture = (Texture2D)Request<Texture2D>($"Terraria/Images/Extra_32");
 				Vector2 pos = Player.MountedCenter - Main.screenPosition - new Vector2((texture.Width * scale) / 2, (texture.Height * scale) / 2);
@@ -406,7 +406,7 @@ namespace Terratweaks
 
 				if (scale >= 1.25f || scale <= 1.15f)
 					scalingUp = !scalingUp;
-			}
+			}*/
 
 			// Draw a healthbar above the player's head to indicate their wereness meter while the meter is above 0
 			// TODO: It might be nice to have a custom sprite for this for convenience?

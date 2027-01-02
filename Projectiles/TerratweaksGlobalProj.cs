@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using System;
+using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -13,6 +14,7 @@ namespace Terratweaks.Projectiles
 		public override bool InstancePerEntity => true;
 
 		public int HitAdamHeart = -1; // Tracks if the projectile has hit an Adamantite Heart
+		public bool webbed = false; // Tracks if the projectile is overlapping a Spider Web
 		public Item sourceItem = null;
 
 		public override void OnSpawn(Projectile projectile, IEntitySource source)
@@ -186,11 +188,11 @@ namespace Terratweaks.Projectiles
 			Player player = Main.player[projectile.owner];
 			TerratweaksPlayer tPlr = player.GetModPlayer<TerratweaksPlayer>();
 
-			// If a hostile projectile is near a player with modified Spider Armor equipped, slow it down
-			if (tPlr.spiderWeb && projectile.hostile && projectile.Distance(Main.player[Main.myPlayer].Center) <= 64)
-			{
+			// If a hostile projectile is overlapping a spider web projectile, slow it down
+			if (webbed)
 				projectile.position -= projectile.velocity * 0.5f; // Effectively halves the speed of the projectile
-			}
+
+			webbed = false; // Reset every frame so it only slows down while it's touching a web
 
 			// If the player has a buffed Hive Pack equipped, display some Acid Venom particles to clarify the effect is active!
 			if (tPlr.buffedHivePack && (projectile.IsBeeRelated() || projectile.type == ProjectileID.Hornet || projectile.type == ProjectileID.BeeArrow))
@@ -328,6 +330,27 @@ namespace Terratweaks.Projectiles
 				target.AddBuff(BuffID.Bleeding, Conversions.ToFrames(4)); // 4 seconds of Bleeding
 			}
 		}
+
+		// Spawn spider webs with the Spider armor's new set bonus
+		public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
+		{
+			Player plr = Main.player[projectile.owner];
+			TerratweaksPlayer tplr = plr.GetModPlayer<TerratweaksPlayer>();
+			int web = ModContent.ProjectileType<SpiderWeb>();
+
+			// Can't spawn if set bonus is not active or there are too many webs already
+			if (tplr.spiderWeb && plr.ownedProjectileCounts[web] < 5)
+			{
+				// Can only be spawned by minions/sentries and their projectiles, and only if the target has any whip tag effect
+				if (projectile.IsMinionOrSentryRelated && HasAnyWhipEffect(target))
+				{
+					Projectile.NewProjectile(new EntitySource_OnHit(projectile, target, "Spider armor set bonus"),
+						target.Center, Vector2.Zero, web, 0, 0f, projectile.owner);
+				}
+			}
+		}
+
+		static bool HasAnyWhipEffect(NPC npc) => npc.buffType.Zip(npc.buffTime).Any(b => b.Second > 0 && BuffID.Sets.IsATagBuff[b.First]);
 	}
 
 	public class CalamityTeslaVisibilitySupport : GlobalProjectile

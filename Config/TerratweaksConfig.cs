@@ -15,6 +15,37 @@ namespace Terratweaks.Config
 
 		private static ItemDefinition OldAutoFishingItem = new();
 
+		// Technical
+		[Header("Technical")]
+
+		[DefaultValue(true)]
+		public bool BleedEnemies { get; set; }
+
+		[DefaultValue(true)]
+		public bool ChillEnemies { get; set; }
+
+		[DefaultValue(true)]
+		public bool WebEnemies { get; set; }
+
+		[Expand(false)]
+		public List<NPCDefinition> BossBlacklist { get; set; } = new()
+		{
+			new NPCDefinition(NPCID.LunarTowerSolar),
+			new NPCDefinition(NPCID.LunarTowerVortex),
+			new NPCDefinition(NPCID.LunarTowerNebula),
+			new NPCDefinition(NPCID.LunarTowerStardust),
+			new NPCDefinition(NPCID.MartianSaucer),
+			new NPCDefinition(NPCID.MartianSaucerCannon),
+			new NPCDefinition(NPCID.MartianSaucerCore),
+			new NPCDefinition(NPCID.MartianSaucerTurret)
+		};
+
+		[Expand(false)]
+		public List<NPCDefinition> BossWhitelist { get; set; } = new()
+		{
+			new NPCDefinition(NPCID.EaterofWorldsHead)
+		};
+
 		// Block & biome tweaks
 		[Header("BlockBiomeTweaks")]
 
@@ -363,9 +394,6 @@ namespace Terratweaks.Config
 		[DefaultValue(false)]
 		public bool FrostburnArrowRework { get; set; }
 
-		[DefaultValue(true)]
-		public bool ChillEnemies { get; set; }
-
 		[ReloadRequired]
 		[DefaultValue(false)]
 		public bool LunarWingsPreML { get; set; }
@@ -417,25 +445,6 @@ namespace Terratweaks.Config
 
 		[DefaultValue(true)]
 		public bool ManaFreeSummoner { get; set; }
-
-		[Expand(false)]
-		public List<NPCDefinition> BossBlacklist { get; set; } = new()
-		{
-			new NPCDefinition(NPCID.LunarTowerSolar),
-			new NPCDefinition(NPCID.LunarTowerVortex),
-			new NPCDefinition(NPCID.LunarTowerNebula),
-			new NPCDefinition(NPCID.LunarTowerStardust),
-			new NPCDefinition(NPCID.MartianSaucer),
-			new NPCDefinition(NPCID.MartianSaucerCannon),
-			new NPCDefinition(NPCID.MartianSaucerCore),
-			new NPCDefinition(NPCID.MartianSaucerTurret)
-		};
-
-		[Expand(false)]
-		public List<NPCDefinition> BossWhitelist { get; set; } = new()
-		{
-			new NPCDefinition(NPCID.EaterofWorldsHead)
-		};
 
 		[ReloadRequired]
 		[DefaultValue(true)]
