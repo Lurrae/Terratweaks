@@ -21,7 +21,6 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using Terratweaks.Config;
-using Terratweaks.Items;
 using Terratweaks.NPCs;
 using Terratweaks.Projectiles;
 
@@ -230,6 +229,7 @@ namespace Terratweaks
 			IL_Main.UpdateTime_StartDay += DisableEventSpawns_Day;
 			IL_Main.UpdateTime_StartNight += DisableEventAndBossSpawns_Night;
 			IL_Main.UpdateTime += DisableBossSpawns_Deerclops;
+			IL_NPC.SpawnNPC += DisableBossSpawns_KingSlime;
 			IL_ItemSlot.Draw_SpriteBatch_ItemArray_int_int_Vector2_Color += UpdateCountForVoidBag;
 		}
 
@@ -1375,6 +1375,20 @@ namespace Terratweaks
 
 			c.Index++;
 			c.Emit(OpCodes.Call, GetType().GetMethod(nameof(CheckNoBosses), BindingFlags.Public | BindingFlags.Static));
+		}
+
+		private void DisableBossSpawns_KingSlime(ILContext il)
+		{
+			var c = new ILCursor(il);
+
+			if (!c.TryGotoNext(MoveType.After, i => i.MatchLdcI4(50), i => i.MatchCall("Terraria.NPC", "AnyNPCs")))
+			{
+				Logger.Warn("Terratweaks IL edit failed to find NPC.AnyNPCs check when trying to disable King Slime spawns! Dumping IL logs...");
+				MonoModHooks.DumpIL(this, il);
+				return;
+			}
+
+			c.Emit(OpCodes.Call, GetType().GetMethod(nameof(CheckNoBosses_Invert), BindingFlags.Public | BindingFlags.Static));
 		}
 
 		private void UpdateCountForVoidBag(ILContext il)
