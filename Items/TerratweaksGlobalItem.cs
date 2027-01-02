@@ -572,19 +572,6 @@ namespace Terratweaks.Items
 				}
 			}
 
-			// Add a line to summon weapons explaining the cooldown
-			if (Terratweaks.Config.ManaFreeSummoner && idx != -1 && item.CountsAsClass(DamageClass.Summon) && !TerratweaksContentSets.SpecialSummonWeapons[item.type])
-			{
-				if (ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out Projectile proj) && (proj.minion || proj.sentry))
-				{
-					TooltipLine line = new(Mod, "SummonCooldown", Language.GetTextValue("Mods.Terratweaks.Common.SummonCooldown"))
-					{
-						OverrideColor = ItemRarity.GetColor(ItemRarityID.LightRed)
-					};
-					InsertNewLineAfterIdx(tooltips, idx, line);
-				}
-			}
-
 			// Add a line to boss summons that have been made non-consumable
 			if (Terratweaks.Config.NonConsumableBossSummons && idx != -1 && ItemChanges.IsBossSummon(item))
 			{
@@ -1408,80 +1395,9 @@ namespace Terratweaks.Items
 			}
 		}
 
-		public override void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
-		{
-			Player player = Main.LocalPlayer;
-
-			// Don't do anything if we aren't in a world
-			if (Main.gameMenu)
-				return;
-
-			if (Terratweaks.Config.ManaFreeSummoner && !TerratweaksContentSets.SpecialSummonWeapons[item.type] && item.CountsAsClass(DamageClass.Summon) && ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out Projectile proj))
-			{
-				if (proj.minion || proj.sentry)
-				{
-					if (player.GetModPlayer<TerratweaksPlayer>().summonsDisabled)
-					{
-						int buffIdx = player.FindBuffIndex(BuffType<SummonsDisabled>());
-						
-						if (buffIdx > -1)
-						{
-							// Draw an X over disabled items, in much the same way as healing potions
-							Texture2D value = TextureAssets.InventoryBack.Value;
-							Texture2D texture = TextureAssets.Cd.Value;
-							float inventoryScale = Main.inventoryScale;
-
-							Color color = Color.White;
-							if (drawColor != Color.Transparent)
-							{
-								color = drawColor;
-							}
-
-							Vector2 vector = value.Size() * inventoryScale;
-							Vector2 originalPosition = position - (vector / 2f);
-
-							Vector2 position2 = originalPosition + value.Size() * inventoryScale / 2f - texture.Size() * inventoryScale / 2f;
-							Color color3 = item.GetAlpha(color) * (player.buffTime[buffIdx] / (float)Conversions.ToFrames(3));
-							spriteBatch.Draw(texture, position2, null, color3, 0f, default, 1.0f, SpriteEffects.None, 0f);
-						}
-					}
-				}
-			}
-		}
-
-		public override bool CanUseItem(Item item, Player player)
-		{
-			if (Terratweaks.Config.ManaFreeSummoner && !TerratweaksContentSets.SpecialSummonWeapons[item.type] && item.CountsAsClass(DamageClass.Summon))
-			{
-				Projectile proj = ContentSamples.ProjectilesByType[item.shoot];
-
-				if (proj.minion || proj.sentry)
-				{
-					if (player.GetModPlayer<TerratweaksPlayer>().summonsDisabled)
-					{
-						return false;
-					}
-				}
-			}
-
-			return base.CanUseItem(item, player);
-		}
-
 		public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
 			Projectile proj = ContentSamples.ProjectilesByType[item.shoot];
-
-			// Disable minions if one is summoned during a boss fight
-			if (Terratweaks.Config.ManaFreeSummoner && !TerratweaksContentSets.SpecialSummonWeapons[item.type] && item.CountsAsClass(DamageClass.Summon))
-			{
-				if (proj.minion || proj.sentry)
-				{
-					if (/*player.GetModPlayer<CombatPlayer>().IsInCombat()*/ AnyBossExists())
-					{
-						player.AddBuff(BuffType<SummonsDisabled>(), Conversions.ToFrames(3));
-					}
-				}
-			}
 
 			// Chance to cause a paper cut when throwing a Paper Airplane,
 			// unless the player is immune to Bleeding or invulnerable due to Journey Mode godmode
@@ -1515,7 +1431,7 @@ namespace Terratweaks.Items
 				// - Flagged as a "boss"
 				// - Not flagged as a "boss", but still considered a "danger" (all four Celestial Pillars and... the Martian Probe, for some reason...?)
 				// - Included in the boss whitelist (by default, just Eater of Worlds since he's not considered a boss OR a danger)
-				if (!npc.active || (!npc.boss && !NPCID.Sets.DangerThatPreventsOtherDangers[npc.type] && !Terratweaks.Config.BossWhitelist.Any(n => n.Type == npc.type)))
+				if (!npc.active || !(npc.boss || NPCID.Sets.DangerThatPreventsOtherDangers[npc.type] || Terratweaks.Config.BossWhitelist.Any(n => n.Type == npc.type)))
 					continue;
 
 				// Ignore any bosses or non-boss enemies we put in the blacklist

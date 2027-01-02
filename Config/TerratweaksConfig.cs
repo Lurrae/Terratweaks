@@ -37,13 +37,16 @@ namespace Terratweaks.Config
 			new NPCDefinition(NPCID.MartianSaucer),
 			new NPCDefinition(NPCID.MartianSaucerCannon),
 			new NPCDefinition(NPCID.MartianSaucerCore),
-			new NPCDefinition(NPCID.MartianSaucerTurret)
+			new NPCDefinition(NPCID.MartianSaucerTurret),
+			new NPCDefinition(NPCID.MartianProbe)
 		};
 
 		[Expand(false)]
 		public List<NPCDefinition> BossWhitelist { get; set; } = new()
 		{
-			new NPCDefinition(NPCID.EaterofWorldsHead)
+			new NPCDefinition(NPCID.EaterofWorldsHead),
+			new NPCDefinition(NPCID.EaterofWorldsBody),
+			new NPCDefinition(NPCID.EaterofWorldsTail)
 		};
 
 		// Block & biome tweaks

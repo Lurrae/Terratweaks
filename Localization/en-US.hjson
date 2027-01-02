@@ -223,7 +223,7 @@ Mods: {
 				}
 
 				KillSentries: {
-					Label: "[i:DD2FlameburstTowerT1Popper] [i:Tombstone] Sentries despawn on owner death"
+					Label: "[i:DD2FlameburstTowerT1Popper] [i:Tombstone] Sentries Despawn on Owner Death"
 					Tooltip:
 						'''
 						Makes sentries despawn automatically when the player dies, like minions do
@@ -241,12 +241,11 @@ Mods: {
 				}
 
 				ManaFreeSummoner: {
-					Label: "[i:SlimeStaff] [i:ManaCrystal] Summoners don't use mana"
+					Label: "[i:SlimeStaff] [i:ManaCrystal] Summoners Don't Use Mana"
 					Tooltip:
 						'''
 						Minion and sentry summon items never cost mana to use. This should affect modded minion/sentry summons as well, without affecting "misc." summon items that use mana
 						Exceptions can be added using a mod call
-						While any boss is alive, using any minion/sentry summon weapon prevents summoning another for 3 seconds
 						'''
 				}
 

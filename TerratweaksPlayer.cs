@@ -39,7 +39,6 @@ namespace Terratweaks
 		public Item buffedBrainOfConfusion;
 		public int buffedBoneGloveCounter = 0;
 		public bool radiantInsignia; // Literally only needed because Calamity is dumb
-		public bool summonsDisabled;
 		public bool werebeaver;
 		public int werenessMeter = 0;
 
@@ -58,7 +57,6 @@ namespace Terratweaks
 			buffedWormScarf = null;
 			buffedBrainOfConfusion = null;
 			radiantInsignia = false;
-			summonsDisabled = false;
 		}
 
 		public override void OnEnterWorld()
